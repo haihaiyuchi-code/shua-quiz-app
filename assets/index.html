@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>刷</title>
+<style>
+:root{--bg:#fff;--ink:#111;--muted:#8a8a8a;--line:#e7e7e7;--gray:#f6f6f6;--fs:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"MiSans","Noto Sans SC","PingFang SC",sans-serif;font-size:var(--fs);line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px calc(96px + env(safe-area-inset-bottom))}
+header{padding:calc(20px + env(safe-area-inset-top)) 0 14px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink)}
+h1{font-size:32px;margin:0;font-weight:800;letter-spacing:.04em;line-height:1}
+.tagline{color:var(--muted);font-size:12px}
+.page{display:none}.page.on{display:block}
+.chen{display:flex;gap:14px;align-items:center;padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.avatar{flex:0 0 54px;width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);overflow:hidden;background:#fff}
+.bubble{flex:1;font-size:14.5px;line-height:1.6}
+.bubble b{display:block;font-size:12px;letter-spacing:.18em;margin-bottom:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font-size:26px;display:block;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.stats span{color:var(--muted);font-size:12px}
+h2{font-size:13px;letter-spacing:.22em;margin:26px 0 6px;font-weight:700}
+.hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+button{font:inherit;border:0;background:var(--ink);color:#fff;font-weight:650;touch-action:manipulation;cursor:pointer;border-radius:10px;padding:13px 14px;min-height:50px}
+button:active{opacity:.75}
+button.gray{background:var(--gray);color:var(--ink)}
+button.line{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+button:disabled{opacity:.3}
+.list{border-top:1px solid var(--line)}
+.list button{display:flex;width:100%;align-items:center;justify-content:space-between;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:16px 2px;min-height:60px;text-align:left;font-size:16px}
+.list button small{color:var(--muted);font-weight:400;font-size:12.5px;display:block;margin-top:1px}
+.list .arr{font-size:18px;color:var(--muted)}
+#continueBtn{width:100%;margin-top:18px;display:none}
+input[type=file]{display:none}
+.filebtn{display:flex;align-items:center;justify-content:center;min-height:64px;border:1.5px dashed #bbb;border-radius:12px;font-weight:700;font-size:15.5px;padding:14px;text-align:center}
+.filebtn:active{background:var(--gray)}
+textarea{width:100%;min-height:84px;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink);margin-top:14px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+label.chk{display:flex;gap:9px;align-items:center;margin-top:14px;color:#555;font-size:13.5px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#111;margin:0}
+details{margin-top:16px;color:var(--muted);font-size:13px}
+details p{margin:6px 0 0;line-height:1.7}
+.muted{color:var(--muted);font-size:13.5px}
+#msg{white-space:pre-wrap;margin-top:12px;line-height:1.6}
+#msg:empty{display:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress{height:3px;background:var(--line);margin:12px 0 4px}
+.progress i{display:block;height:100%;background:var(--ink)}
+.stem{font-size:calc(var(--fs) + 2.5px);line-height:1.65;font-weight:650;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);margin:10px 0;padding:15px;min-height:58px;line-height:1.55;font-weight:500;border-radius:12px}
+.opt .k{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;color:#888}
+.opt.right{background:#e8f7ee;color:#0a7a3d;border-color:#22a35a}
+.opt.right .k{border-color:#22a35a;color:#0a7a3d;background:#fff}
+.opt.wrong{background:#fdecec;color:#c62828;border-color:#e05252}
+.opt.wrong .k{border-color:#e05252;color:#c62828;background:#fff}
+.fb{border-left:3px solid var(--ink);padding:10px 14px;margin:14px 0;line-height:1.65;background:var(--gray);font-size:14.5px;white-space:pre-wrap}
+.askrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+.askrow button{min-height:54px;padding:12px 14px;font-size:14.5px;border-radius:999px;white-space:nowrap}
+.askrow #askXiaoAiBtn{flex:1.3;min-width:150px;max-width:280px}
+.askrow #askDoubaoBtn,.askrow #askDeepSeekBtn{flex:1;min-width:104px;max-width:180px;background:#fff;color:#111;border:1.5px solid #111}
+.askrow span{display:none}
+.explainbox{display:none;border:1px solid var(--line);border-radius:12px;padding:14px 15px;line-height:1.7;margin:12px 0 4px;white-space:pre-wrap;font-size:14.5px}
+.qbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:none;z-index:8}
+.qbar .in{max-width:560px;margin:0 auto;padding:10px 20px;display:grid;grid-template-columns:.8fr 1fr 1.6fr;gap:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:9;padding-bottom:env(safe-area-inset-bottom)}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{background:#fff;color:#aaa;border-radius:0;min-height:58px;padding:8px 0 6px;font-size:12px;font-weight:600;position:relative}
+nav button .ic{display:block;font-size:19px;line-height:1.25;font-weight:400}
+nav button.on{color:var(--ink)}
+nav button.on:after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--ink);margin-left:-2px}
+.big{font-size:64px;font-weight:850;text-align:center;margin:34px 0 2px;line-height:1.1}
+.center{text-align:center}
+.empty{padding:44px 0;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;min-height:42px;font-size:14px;font-weight:650}
+.chip small{color:var(--muted);font-weight:400;margin-left:5px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on small{color:#bbb}
+input[type=text],input[type=password],input[type=url]{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus,input[type=password]:focus,input[type=url]:focus{border-color:var(--ink)}
+.setrow{margin:10px 0}.setrow label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px}
+.followrow{display:none;gap:8px;margin-top:10px}.followrow input{flex:1}.followrow button{flex:0 0 auto}
+.explainbox b.chenhd{display:block;margin-bottom:6px}
+.subjrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:12px 2px}
+.subjrow .nm{flex:1;font-weight:650}.subjrow .nm small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.subjrow button{min-height:40px;padding:8px 13px;font-size:13px}
+.memcard{border:1.5px solid var(--ink);border-radius:16px;padding:18px 16px 8px;margin:14px 0 4px}
+.memcard .stem{margin:8px 0 12px}
+.memtag{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted);font-weight:650}
+.memtag.know{border-color:#22a35a;color:#0a7a3d}.memtag.dont{border-color:#e05252;color:#c62828}
+.mopt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);border:1.5px solid var(--line);margin:10px 0;padding:15px;min-height:58px;line-height:1.55;font-weight:500;border-radius:12px}
+.mopt .k{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;color:#888}
+.mopt.right{background:#e8f7ee;color:#0a7a3d;border-color:#22a35a}
+.mopt.right .k{border-color:#22a35a;color:#0a7a3d;background:#fff}
+.cover{border:1.5px dashed #bbb;border-radius:12px;text-align:center;padding:26px 14px;color:var(--muted);font-size:14px;line-height:1.8;margin:12px 0}
+.ansbox{border:1.5px solid #22a35a;background:#e8f7ee;color:#0a7a3d;border-radius:12px;padding:14px 15px;margin:12px 0;line-height:1.7;font-weight:650;white-space:pre-wrap}
+.ansbox .exp{color:var(--ink);font-weight:400;font-size:14.5px;margin-top:6px}
+.markrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.markrow button{min-height:54px;font-size:16px}
+button.knowbtn{background:#fff;color:#0a7a3d;border:1.5px solid #22a35a}
+button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
+#flipBtn{width:100%;margin-top:12px}
+.previewrow{display:flex;justify-content:center;margin:18px 0 0}
+.previewrow button{width:min(68%,340px);min-height:50px;border-radius:999px;font-size:15px}
+#previewOverlay,#shareOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+#shareOverlay{z-index:21}
+#shareOverlay.on{display:block}
+.sharetabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;margin:12px 0}
+.sharetabs button{background:#fff;color:var(--ink);border-radius:0;min-height:48px}
+.sharetabs button.on{background:var(--ink);color:#fff}
+.scopechips{display:flex;gap:8px;margin:10px 0}
+.scopechips button{flex:1;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;min-height:44px;font-size:14px}
+.scopechips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sharebody{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sharebody textarea{min-height:76px;font-size:12.5px;word-break:break-all}
+.sharebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sharebtns button{min-height:54px}
+#shareMsg{white-space:pre-wrap;margin-top:12px;line-height:1.6;color:var(--muted);font-size:13.5px}
+#shareMsg:empty{display:none}
+#previewOverlay.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;background:#fff;border-radius:18px 18px 0 0;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:16px 18px calc(14px + env(safe-area-inset-bottom))}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheethead b{font-size:17px}.sheethead button{min-height:42px;padding:8px 16px}
+.previewtools{display:flex;align-items:center;gap:10px;margin:10px 0 6px}
+.previewtools button{min-height:42px;padding:8px 14px;font-size:13.5px}
+#previewList{overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
+.qrow{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:13px 4px;min-height:52px;font-weight:500}
+.qrow .num{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#888}
+.qrow .stem2{flex:1;line-height:1.5;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qrow .st{flex:0 0 auto;font-size:12px;color:var(--muted);padding-top:3px}
+.qrow.cur{background:var(--gray);box-shadow:inset 3px 0 0 var(--ink)}
+.qrow.cur .num{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qrow.ok .num{border-color:#22a35a;color:#0a7a3d;background:#e8f7ee}
+.qrow.bad .num{border-color:#e05252;color:#c62828;background:#fdecec}
+.qrow.done .num{border-color:var(--ink);color:var(--ink)}
+</style></head><body><div class="wrap">
+<header><h1>刷</h1><div class="tagline">刷题 · 问自带AI解析</div></header>
+
+<section class="page on" id="page-home">
+ <div class="chen"><div class="avatar"><img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23f5f5f5%22/><text x=%2250%22 y=%2265%22 font-size=%2248%22 text-anchor=%22middle%22>🍞</text></svg>" alt="小馒头" style="width:54px;height:54px;object-fit:cover;display:block"></div>
+ <div class="bubble"><b>小馒头陪刷</b><div id="chenBubble">宝宝我来啦，不会的点「问自带AI解析」，直接跳手机自带AI讲（小爱/小艺/小布/小V…）🥰</div></div></div>
+ <div class="stats">
+  <div><b id="nBank">0</b><span>题库题目</span></div>
+  <div><b id="nWrong">0</b><span>错题本</span></div>
+  <div><b id="nDone">0</b><span>累计答题</span></div>
+ </div>
+ <button id="continueBtn">继续上次进度 →</button>
+ <h2>选择科目</h2>
+ <p class="hint" id="subjHint">先选一科，再开始刷；选「全部」就是所有题混刷。</p>
+ <div class="chips" id="subjectChips"></div>
+ <h2>开始刷题</h2>
+ <div class="list" id="modeList">
+  <button data-mode="seq"><span>顺序刷<small>按题库顺序一题题来</small></span><span class="arr">→</span></button>
+  <button data-mode="rand"><span>随机刷<small>打乱顺序抽题</small></span><span class="arr">→</span></button>
+  <button data-mode="wrong"><span>只刷错题<small>专啃没拿下的</small></span><span class="arr">→</span></button>
+  <button data-mode="exam"><span>模拟考试<small>随机 20 题计分</small></span><span class="arr">→</span></button>
+  <button data-mode="mem"><span>背诵模式<small id="memHint">答案解析直接显示，照着背</small></span><span class="arr">→</span></button>
+  <button data-mode="memDont"><span>只背不会的<small id="memDontHint">专背标记「不会」的题</small></span><span class="arr">→</span></button>
+ </div>
+</section>
+
+<section class="page" id="page-quiz">
+ <div id="quizEmpty" class="empty">还没开始刷题<br><span class="muted">回首页选一种模式，或者继续上次进度</span></div>
+ <div id="quiz" style="display:none;padding-top:18px"></div>
+</section>
+
+<section class="page" id="page-import">
+ <h2>导入题库</h2>
+ <p class="hint">支持 doc/docx、xls/xlsx、ppt/pptx、PDF、TXT、MD、CSV、RTF、HTML、ODT/ODS/ODP、EPUB、ZIP 等，可多选。所有科目的题都导进来，刷的时候在首页选科目。</p>
+ <input type="text" id="subjectInput" placeholder="科目名（可不填：不填就按文件名分科）">
+ <div class="chips" id="importChips" style="margin-top:10px"></div>
+ <p class="hint">填了科目名：本次选的文件都归这一科。不填：每个文件按文件名自动分科，比如「流行病学.docx」就是流行病学科。</p>
+ <label class="filebtn" for="files">选择文件导入</label>
+ <input type="file" id="files" multiple accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.txt,.md,.csv,.tsv,.rtf,.html,.htm,.xhtml,.xml,.odt,.ods,.odp,.epub,.zip,.json,.jsonl,.log,.text,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/pdf,text/plain,text/markdown,text/csv,text/html,application/rtf,text/rtf,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadsheet,application/vnd.oasis.opendocument.presentation,application/epub+zip,application/zip,application/json">
+ <label class="chk"><input type="checkbox" id="append" checked>追加到现有题库（分科导入请保持勾选；不勾选则清空重导）</label>
+ <button id="openShareImportBtn" class="line" style="width:100%;margin-top:14px;min-height:54px">🔗 分享 / 链接导入窗口</button>
+ <p class="hint" style="margin-top:8px">朋友发的分享链接，粘贴进去就能直接导入；也可以把你的题库做成链接或文件分享给朋友。</p>
+ <textarea id="paste" placeholder="也可以把题目文字粘贴到这里"></textarea>
+ <div class="grid"><button id="pasteBtn">解析粘贴文字</button><button class="gray" id="sampleBtn">载入示例题</button></div>
+ <div id="msg" class="muted"></div>
+ <details><summary>题库格式说明</summary><p>编号题干、A-D 选项、每题后写「答案：A」，可加「解析：…」；答案集中在文末也可以。导入时自动识别题干，难度、知识点编号、章节、来源等非题干信息会自动删掉，已导入的旧题也会自动清理。扫描版 PDF 需先 OCR；老 .doc/.xls/.ppt 也能直接导入。</p></details>
+</section>
+
+<section class="page" id="page-mine">
+ <h2>我的</h2>
+ <div class="list">
+  <button id="fontBtn"><span>字号<small id="fontNow">当前 16</small></span><span class="arr">→</span></button>
+  <button id="exportBtn"><span>导出备份<small>保存到 Download 文件夹</small></span><span class="arr">→</span></button>
+  <button id="shareAllBtn"><span>分享 / 链接导入窗口<small id="shareAllHint">分享链接或文件给朋友，也能粘贴链接导入</small></span><span class="arr">→</span></button>
+  <button id="shareSubjectBtn"><span>分享当前科目给朋友<small id="shareSubjectHint">只分享首页选中的科目</small></span><span class="arr">→</span></button>
+  <button id="clearWrongBtn"><span>清空错题本</span><span class="arr">→</span></button>
+  <button id="clearBtn"><span>清空全部<small>题库、错题和进度</small></span><span class="arr">→</span></button>
+ </div>
+ <h2>问自带AI解析</h2>
+ <p class="hint" id="aiHint">点「问自带AI解析」会自动识别手机品牌和自带AI（小米小爱、华为小艺、荣耀YOYO、OPPO小布、vivo蓝心小V、三星Bixby等），并按该AI的特点换话术，最终都要完整专业解析。题目已自动带过去；如果没自动填上，题目已复制好，在AI输入框长按粘贴发送就行。</p>
+ <h2>科目管理</h2>
+ <div id="subjectManage"></div>
+ <p class="hint">分享只导出题目、选项、答案、解析和科目，不带你的错题、背诵标记和进度。朋友装好「刷」后：点分享链接可直接打开导入，或在窗口里粘贴链接导入；题多时链接会很长、微信/QQ可能截断，那就用分享文件最稳。</p>
+ <p class="hint" style="margin-top:22px">刷 v4.0 · 题库、错题和背诵标记只存在本机；不会的点「问自带AI解析」。</p>
+</section>
+</div>
+
+<div id="shareOverlay"><div class="sheet">
+<div class="sheethead"><b>分享 / 链接导入</b><button id="shareClose" class="gray">关闭</button></div>
+<div class="sharetabs"><button id="tabShare" class="on">分享给朋友</button><button id="tabImport">链接导入</button></div>
+<div class="sharebody">
+ <div id="sharePane">
+  <div class="scopechips"><button id="scopeAll" class="on">全部题库</button><button id="scopeSubject">当前科目</button></div>
+  <p class="hint" id="shareInfo"></p>
+  <div class="sharebtns">
+   <button id="shareLinkBtn">🔗 生成分享链接</button>
+   <button id="shareFileBtn" class="gray">📄 分享文件</button>
+  </div>
+  <textarea id="shareLinkText" readonly placeholder="点「生成分享链接」后，链接会出现在这里"></textarea>
+  <div class="sharebtns">
+   <button id="copyLinkBtn" class="line">复制链接</button>
+   <button id="sendLinkBtn" class="line">发给朋友…</button>
+  </div>
+  <p class="hint" style="margin-top:12px">朋友装好「刷」后点链接就能直接导入，也可以复制链接到「链接导入」里粘贴。题越多链接越长，超过约2000字微信/QQ可能截断，大题库请用「分享文件」。</p>
+ </div>
+ <div id="importPane" style="display:none">
+  <p class="hint">把朋友发的分享链接粘贴进来，点导入就直接进题库。支持 shua:// 分享链接，也支持题库文件的 https:// 直达链接。</p>
+  <textarea id="importLinkText" placeholder="粘贴分享链接到这里"></textarea>
+  <div class="sharebtns">
+   <button id="pasteLinkBtn" class="gray">从剪贴板粘贴</button>
+   <button id="doImportLinkBtn">导入链接</button>
+  </div>
+  <p class="hint" style="margin-top:12px">已有的同名题目会自动跳过，不会重复导入。https 链接导入需要联网下载那个文件。</p>
+ </div>
+ <div id="shareMsg"></div>
+</div>
+</div></div>
+<div id="previewOverlay"><div class="sheet">
+<div class="sheethead"><b id="previewTitle">题目列表预览</b><button id="previewClose" class="gray">关闭</button></div>
+<div class="previewtools"><button id="previewRestart" class="line">重头开始这一科</button><span id="previewMeta" class="muted"></span></div>
+<div id="previewList"></div>
+</div></div>
+<div class="qbar" id="qbar"><div class="in">
+<button class="gray" id="quitBtn">结束</button><button class="gray" id="prevBtn">上一题</button><button id="nextBtn">下一题 →</button>
+</div></div>
+
+<nav><div class="in" id="nav">
+<button data-page="home" class="on"><span class="ic">⌂</span>首页</button>
+<button data-page="quiz"><span class="ic">✎</span>刷题</button>
+<button data-page="import"><span class="ic">＋</span>导入</button>
+<button data-page="mine"><span class="ic">○</span>我的</button>
+</div></nav>
+
+<script>
+'use strict';
+async function inflate(bytes,format){const ds=new DecompressionStream(format);
+ return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
+function decodeTextBytes(bytes){
+ if(bytes.length>=3&&bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF)return new TextDecoder('utf-8').decode(bytes.subarray(3));
+ if(bytes.length>=2&&bytes[0]===0xFF&&bytes[1]===0xFE)return new TextDecoder('utf-16le').decode(bytes.subarray(2));
+ if(bytes.length>=2&&bytes[0]===0xFE&&bytes[1]===0xFF)return new TextDecoder('utf-16be').decode(bytes.subarray(2));
+ for(const enc of['utf-8','gb18030']){try{return new TextDecoder(enc,{fatal:true}).decode(bytes)}catch(e){}}
+ return new TextDecoder('utf-8').decode(bytes)}
+async function extractDocx(buf){
+ const b=buf instanceof Uint8Array?buf:new Uint8Array(buf),dv=new DataView(b.buffer,b.byteOffset,b.byteLength);let eocd=-1;
+ for(let i=b.length-22;i>=Math.max(0,b.length-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error('不是有效的 .docx 文件');
+ const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const entries=[];
+ for(let n=0;n<count;n++){if(dv.getUint32(off,true)!==0x02014b50)break;
+  const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),nlen=dv.getUint16(off+28,true),
+  elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),lho=dv.getUint32(off+42,true);
+  entries.push({name:new TextDecoder().decode(b.subarray(off+46,off+46+nlen)),method,csize,lho});
+  off+=46+nlen+elen+clen}
+ const wanted=entries.filter(e=>/^word\/(document|header\d*|footer\d*)\.xml$/.test(e.name))
+  .sort((a,c)=>(c.name.endsWith('document.xml')?1:0)-(a.name.endsWith('document.xml')?1:0));
+ if(!wanted.length)throw new Error('docx 里没找到正文');
+ const lines=[];
+ for(const e of wanted){const ln=dv.getUint16(e.lho+26,true),le=dv.getUint16(e.lho+28,true),
+  start=e.lho+30+ln+le,comp=b.subarray(start,start+e.csize);
+  const raw=e.method===8?await inflate(comp,'deflate-raw'):comp;
+  const xml=new TextDecoder('utf-8').decode(raw);
+  if(typeof DOMParser!=='undefined'){
+   const doc=new DOMParser().parseFromString(xml,'text/xml');
+   for(const p of doc.getElementsByTagName('w:p')){let t='';
+    for(const node of p.getElementsByTagName('*')){
+     if(node.tagName==='w:t')t+=node.textContent;
+     else if(node.tagName==='w:tab')t+=' ';else if(node.tagName==='w:br')t+='\n'}
+    t=t.trim();if(t)lines.push(t)}
+  }else{
+   for(const pm of xml.matchAll(/<w:p[\s>][\s\S]*?<\/w:p>/g)){let t='';
+    for(const tm of pm[0].matchAll(/<w:t[^>]*>([\s\S]*?)<\/w:t>|<w:tab\/>|<w:br\/>/g))
+     t+=tm[1]!==undefined?tm[1].replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'):' ';
+    t=t.trim();if(t)lines.push(t)}
+  }}
+ return lines.join('\n')}
+function latin1(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return s}
+function pdfUnescape(s){const out=[];let i=0;
+ while(i<s.length){if(s[i]==='\\'&&i+1<s.length){const n=s[i+1],map={n:10,r:13,t:9,b:8,f:12,'(':40,')':41,'\\':92};
+   if(n in map){out.push(map[n]);i+=2}
+   else if(n>='0'&&n<='7'){let j=i+1,o='';while(j<s.length&&o.length<3&&s[j]>='0'&&s[j]<='7')o+=s[j++];out.push(parseInt(o,8)&255);i=j}
+   else{out.push(n.charCodeAt(0)&255);i+=2}}
+  else{out.push(s.charCodeAt(i)&255);i++}}
+ return new Uint8Array(out)}
+function parseCmap(s){const cmap={};let codeLen=2;
+ const cs=s.match(/begincodespacerange\s*<([0-9A-Fa-f]+)>/);if(cs)codeLen=Math.max(1,cs[1].length/2);
+ for(const sec of s.matchAll(/beginbfchar([\s\S]*?)endbfchar/g))
+  for(const m of sec[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g)){
+   try{let hex=m[2];if(hex.length%2)hex='0'+hex;
+    cmap[parseInt(m[1],16)]=new TextDecoder('utf-16be').decode(new Uint8Array(hex.match(/../g).map(h=>parseInt(h,16))))}catch(e){}}
+ for(const sec of s.matchAll(/beginbfrange([\s\S]*?)endbfrange/g))
+  for(const m of sec[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(?:<([0-9A-Fa-f]+)>|\[([^\]]*)\])/g)){
+   const lo=parseInt(m[1],16),hi=parseInt(m[2],16);
+   if(m[3]){const st0=parseInt(m[3],16);
+    if(hi>=lo&&hi-lo<10000)for(let k=0;k<=hi-lo;k++)cmap[lo+k]=String.fromCharCode(st0+k)}
+   else if(m[4]){const vals=[...m[4].matchAll(/<([0-9A-Fa-f]+)>/g)];
+    vals.forEach((v,i)=>{let hex=v[1];if(hex.length%2)hex='0'+hex;
+     try{cmap[lo+i]=new TextDecoder('utf-16be').decode(new Uint8Array(hex.match(/../g).map(h=>parseInt(h,16))))}catch(e){}})}}
+ return{cmap,codeLen}}
+function decodePdfBytes(bytes,cmapInfo){
+ if(bytes.length>=2&&bytes[0]===0xfe&&bytes[1]===0xff)return new TextDecoder('utf-16be').decode(bytes.subarray(2));
+ const cmap=cmapInfo?cmapInfo.cmap:{},codeLen=cmapInfo?cmapInfo.codeLen:2;
+ if(Object.keys(cmap).length){
+  let chars='',hits=0;
+  for(let i=0;i+codeLen<=bytes.length;i+=codeLen){let code=0;
+   for(let k=0;k<codeLen;k++)code=(code<<8)|bytes[i+k];
+   if(cmap[code]!==undefined){chars+=cmap[code];hits++}
+   else if(code>=32&&code<127)chars+=String.fromCharCode(code)}
+  if(hits>=Math.max(1,bytes.length/codeLen/4))return chars}
+ return decodeTextBytes(bytes)}
+async function extractPdf(buf){
+ const b=buf instanceof Uint8Array?buf:new Uint8Array(buf),all=latin1(b);
+ const objText={},objStreams={},streams=[];
+ for(const m of all.matchAll(/(\d+)\s+\d+\s+obj\b([\s\S]*?)endobj/g)){
+  objText[m[1]]=m[2];
+  const sm=m[2].match(/stream\r?\n([\s\S]*?)\r?\nendstream/);
+  if(sm){const start=m.index+m[0].indexOf(sm[1]);
+   const raw=b.subarray(start,start+sm[1].length);let dec;
+   try{dec=await inflate(raw,'deflate')}catch(_){
+    try{dec=await inflate(raw,'deflate-raw')}catch(__){dec=raw}}
+   objStreams[m[1]]=dec;streams.push(dec)}}
+ if(!streams.length){let pos=0;
+  while(true){const s=all.indexOf('stream',pos);if(s<0)break;
+   let start=s+6;if(all[start]==='\r')start++;if(all[start]==='\n')start++;
+   const e=all.indexOf('endstream',start);if(e<0)break;
+   let end=e;while(end>start&&(all[end-1]==='\n'||all[end-1]==='\r'))end--;
+   const raw=b.subarray(start,end);
+   try{streams.push(await inflate(raw,'deflate'))}
+   catch(_){try{streams.push(await inflate(raw,'deflate-raw'))}catch(__){streams.push(raw)}}
+   pos=e+9}}
+ const cmapByObj={};
+ for(const[num,st]of Object.entries(objStreams)){const s=latin1(st);
+  if(s.includes('begincmap'))cmapByObj[num]=parseCmap(s)}
+ const fontCmaps={};
+ for(const m of all.matchAll(/\/(F\w+)\s+(\d+)\s+\d+\s+R/g)){
+  const fontObj=objText[m[2]]||'';
+  const tu=fontObj.match(/\/ToUnicode\s+(\d+)\s+\d+\s+R/);
+  if(tu&&cmapByObj[tu[1]])fontCmaps[m[1]]=cmapByObj[tu[1]]}
+ let merged=null;
+ const cmapVals=Object.values(cmapByObj);
+ if(cmapVals.length===1)merged=cmapVals[0];
+ else if(cmapVals.length>1){const cmap={};let codeLen=2;
+  for(const c of cmapVals){Object.assign(cmap,c.cmap);codeLen=c.codeLen}
+  merged={cmap,codeLen}}
+ const out=[];
+ for(const st of streams){const s=latin1(st);
+  if(!s.includes('Tj')&&!s.includes('TJ'))continue;
+  const tokens=s.match(/\/(F\w+)\s+[\d.]+\s+Tf|\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]+>|\bTj\b|\bTJ\b|\bTd\b|\bTD\b|T\*|\[|\]|-?\d+\.?\d*/g)||[];
+  let buf='',pending=[],curFont=null;const flush=()=>{if(buf.trim())out.push(buf.trim());buf=''};
+  const cmapFor=()=>fontCmaps[curFont]||merged;
+  for(const t of tokens){
+   const fm=t.match(/^\/(F\w+)\s/);
+   if(fm)curFont=fm[1];
+   else if(t.startsWith('('))pending.push(decodePdfBytes(pdfUnescape(t.slice(1,-1)),cmapFor()));
+   else if(t.startsWith('<')&&t.length>2){let hex=t.slice(1,-1).replace(/\s/g,'');if(hex.length%2)hex+='0';
+    try{pending.push(decodePdfBytes(new Uint8Array(hex.match(/../g).map(h=>parseInt(h,16))),cmapFor()))}catch(_){}}
+   else if(t==='Tj'||t==='TJ'){buf+=pending.join('');pending=[]}
+   else if(t==='Td'||t==='TD'||t==='T*')flush()}
+  flush()}
+ const text=out.join('\n');
+ if(text.replace(/\s/g,'').length<20)throw new Error('PDF 里没提取到文字，可能是扫描图片版，需要先 OCR 转文字版再导入。');
+ return text}
+/* ---- 多格式文本提取：doc/xls/ppt(OLE)、xlsx/pptx/odt/ods/odp/epub/zip、rtf、html/xml、csv/tsv ---- */
+function xmlUnesc(s){return s.replace(/&#x([0-9a-fA-F]+);/g,(_,h)=>String.fromCodePoint(parseInt(h,16)))
+.replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d))
+.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/&amp;/g,'&')}
+async function zipMap(buf){
+const b=buf instanceof Uint8Array?buf:new Uint8Array(buf),dv=new DataView(b.buffer,b.byteOffset,b.byteLength);let eocd=-1;
+for(let i=b.length-22;i>=Math.max(0,b.length-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+if(eocd<0)throw new Error('不是有效的压缩包/Office文件');
+const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const map=new Map();
+for(let n=0;n<count;n++){if(off+46>b.length||dv.getUint32(off,true)!==0x02014b50)break;
+const method=dv.getUint16(off+10,true),csize=dv.getUint32(off+20,true),nlen=dv.getUint16(off+28,true),
+elen=dv.getUint16(off+30,true),clen=dv.getUint16(off+32,true),lho=dv.getUint32(off+42,true);
+const name=new TextDecoder().decode(b.subarray(off+46,off+46+nlen));
+map.set(name,{name,method,csize,lho});off+=46+nlen+elen+clen}
+const read=async e=>{const ln=dv.getUint16(e.lho+26,true),le=dv.getUint16(e.lho+28,true),
+start=e.lho+30+ln+le,comp=b.subarray(start,start+e.csize);
+return e.method===8?await inflate(comp,'deflate-raw'):comp};
+return{map,read,b}}
+async function zipEntryText(z,name){const e=z.map.get(name);if(!e)return null;
+return new TextDecoder('utf-8').decode(await z.read(e))}
+function tagTexts(xml,tag){const out=[];const re=new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+tag+'>','g');
+for(const m of xml.matchAll(re))out.push(xmlUnesc(m[1].replace(/<[^>]+>/g,'')));return out}
+async function extractXlsx(buf){const z=await zipMap(buf);let shared=[];
+const ss=await zipEntryText(z,'xl/sharedStrings.xml');
+if(ss)for(const si of ss.matchAll(/<si>([\s\S]*?)<\/si>/g))shared.push(tagTexts(si[1],'t').join(''));
+const sheets=[...z.map.keys()].filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n))
+.sort((a,b)=>(+a.match(/(\d+)/)[1])-(+b.match(/(\d+)/)[1]));
+if(!sheets.length)throw new Error('xlsx 里没找到工作表');
+const lines=[];
+for(const sn of sheets){const xml=await zipEntryText(z,sn);if(!xml)continue;
+for(const rm of xml.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)){const cells=[];
+for(const cm of rm[1].matchAll(/<c\s+([^>]*)>([\s\S]*?)<\/c>|<c\s+([^>]*)\/>/g)){
+const attrs=cm[1]||cm[3]||'',inner=cm[2]||'';
+const ref=(attrs.match(/r="([A-Z]+)\d+"/)||[])[1]||'';
+let col=0;for(const ch of ref)col=col*26+(ch.charCodeAt(0)-64);
+const type=(attrs.match(/t="([^"]+)"/)||[])[1]||'';
+let val='';
+if(type==='s'){const v=(inner.match(/<v>([\s\S]*?)<\/v>/)||[])[1];val=shared[+v]??''}
+else if(type==='inlineStr')val=tagTexts(inner,'t').join('');
+else{const v=(inner.match(/<v>([\s\S]*?)<\/v>/)||[])[1];val=v!==undefined?xmlUnesc(v):tagTexts(inner,'t').join('')}
+if(String(val).trim())cells.push([col,String(val).trim()])}
+if(cells.length)lines.push(cells.sort((a,b)=>a[0]-b[0]).map(c=>c[1]).join(' '))}}
+if(!lines.length)throw new Error('xlsx 里没提取到文字');
+return lines.join('\n')}
+async function extractPptx(buf){const z=await zipMap(buf);
+const slides=[...z.map.keys()].filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n))
+.sort((a,b)=>(+a.match(/(\d+)/)[1])-(+b.match(/(\d+)/)[1]));
+if(!slides.length)throw new Error('pptx 里没找到幻灯片');
+const lines=[];
+for(const sn of slides){const xml=await zipEntryText(z,sn);if(!xml)continue;
+for(const pm of xml.matchAll(/<a:p>([\s\S]*?)<\/a:p>/g)){
+const t=tagTexts(pm[1],'a:t').join('').trim();if(t)lines.push(t)}}
+if(!lines.length)throw new Error('pptx 里没提取到文字');
+return lines.join('\n')}
+async function extractOdf(buf){const z=await zipMap(buf);
+const xml=await zipEntryText(z,'content.xml');if(!xml)throw new Error('OpenDocument 里没找到正文');
+const lines=[];
+const rowRe=/<table:table-row[^>]*>([\s\S]*?)<\/table:table-row>/g;let hasRow=false;
+for(const rm of xml.matchAll(rowRe)){hasRow=true;const cells=[];
+for(const cm of rm[1].matchAll(/<table:table-cell[^>]*>([\s\S]*?)<\/table:table-cell>/g)){
+const ps=[...cm[1].matchAll(/<text:[ph][^>]*>([\s\S]*?)<\/text:[ph]>/g)]
+.map(m=>xmlUnesc(m[1].replace(/<text:s[^>]*\/>/g,' ').replace(/<[^>]+>/g,''))).join(' ').trim();
+if(ps)cells.push(ps)}
+if(cells.length)lines.push(cells.join(' '))}
+if(!hasRow)for(const m of xml.matchAll(/<text:[ph][^>]*>([\s\S]*?)<\/text:[ph]>/g)){
+const t=xmlUnesc(m[1].replace(/<text:s[^>]*\/>/g,' ').replace(/<text:tab[^>]*\/>/g,' ').replace(/<[^>]+>/g,'')).trim();
+if(t)lines.push(t)}
+if(!lines.length)throw new Error('文件里没提取到文字');
+return lines.join('\n')}
+function extractHtml(text){
+let s=text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ')
+.replace(/<!--[\s\S]*?-->/g,' ');
+s=s.replace(/<\s*br[^>]*>/gi,'\n').replace(/<\/\s*(p|div|li|tr|h[1-6]|blockquote|section|article)\s*>/gi,'\n')
+.replace(/<\/\s*(td|th)\s*>/gi,' ').replace(/<[^>]+>/g,'');
+return xmlUnesc(s).split('\n').map(x=>x.replace(/[ \t\u00a0]+/g,' ').trim()).filter(Boolean).join('\n')}
+function extractRtf(text){
+const skip=new Set(['fonttbl','colortbl','stylesheet','info','pict','object','header','footer','footnote','annotation','themedata','colorschememapping','latentstyles','datastore','generator','filetbl','revtbl','rsidtbl','mmathPr','wgrffmtfilter','listtable','listoverridetable','pgptbl','protusertbl']);
+let out='',pending=[],i=0,ucSkip=1,skipChars=0;const stack=[];let skipping=0;
+const flush=()=>{if(pending.length){out+=decodeTextBytes(new Uint8Array(pending));pending=[]}};
+while(i<text.length){const c=text[i];
+if(c==='{'){flush();stack.push({skipping,ucSkip});i++;continue}
+if(c==='}'){flush();const st=stack.pop();if(st){skipping=st.skipping;ucSkip=st.ucSkip}i++;continue}
+if(c==='\\'){flush();
+if(text[i+1]==="'"){const hex=text.substr(i+2,2);
+if(skipChars>0)skipChars--;
+else if(!skipping&&/^[0-9a-fA-F]{2}$/.test(hex))pending.push(parseInt(hex,16));i+=4;continue}
+const m=text.substr(i).match(/^\\([a-zA-Z]+)(-?\d+)? ?|^\\(.)/s);
+if(!m){i++;continue}
+const word=m[1],arg=m[2]!==undefined?+m[2]:null,sym=m[3];
+if(sym!==undefined){if(!skipping&&['{','}','\\'].includes(sym))out+=sym;
+else if(!skipping&&sym==='~')out+=' ';i+=2;continue}
+i+=m[0].length;
+if(word==='*'){/* destination marker, next word decides */}
+else if(skip.has(word))skipping=1;
+else if(skipping){/* stay */}
+else if(word==='par'||word==='sect'||word==='page')out+='\n';
+else if(word==='line')out+='\n';
+else if(word==='tab'||word==='cell')out+=' ';
+else if(word==='row')out+='\n';
+else if(word==='uc')ucSkip=arg||0;
+else if(word==='u'){if(arg!==null){out+=String.fromCharCode(arg<0?arg+65536:arg);skipChars=ucSkip}}
+continue}
+if(c==='\r'||c==='\n'){i++;continue}
+if(skipChars>0){skipChars--;i++;continue}
+if(!skipping)out+=c;
+i++}
+flush();
+return out.split('\n').map(x=>x.replace(/[ \t]+/g,' ').trim()).filter(Boolean).join('\n')}
+function extractCsv(text,delim){
+const rows=[];let row=[],cell='',q=false;
+for(let i=0;i<text.length;i++){const c=text[i];
+if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+else if(c==='"'&&cell==='')q=true;
+else if(c===delim){row.push(cell);cell=''}
+else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell=''}
+else if(c!=='\r')cell+=c}
+row.push(cell);rows.push(row);
+return rows.map(r=>r.map(x=>x.trim()).filter(Boolean).join(' ')).filter(Boolean).join('\n')}
+/* OLE2 / CFB 复合文档（.doc/.xls/.ppt/.wps） */
+function oleStreams(buf){
+const b=buf instanceof Uint8Array?buf:new Uint8Array(buf),dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
+const sig=[0xD0,0xCF,0x11,0xE0,0xA1,0xB1,0x1A,0xE1];
+if(b.length<512||sig.some((v,i)=>b[i]!==v))throw new Error('不是有效的老版 Office 文件');
+const sectorSize=1<<dv.getUint16(30,true),miniSize=1<<dv.getUint16(32,true);
+const firstDir=dv.getUint32(48,true),miniCutoff=dv.getUint32(56,true);
+const firstMiniFat=dv.getUint32(60,true),firstDifat=dv.getUint32(68,true);
+const sectorOff=sid=>(sid+1)*sectorSize;
+const difat=[];for(let i=0;i<109;i++){const v=dv.getUint32(76+i*4,true);if(v<0xFFFFFFFA)difat.push(v)}
+let ds=firstDifat,guard=0;
+while(ds<0xFFFFFFFA&&guard++<100){const off=sectorOff(ds),per=sectorSize/4-1;
+for(let i=0;i<per;i++){const v=dv.getUint32(off+i*4,true);if(v<0xFFFFFFFA)difat.push(v)}
+ds=dv.getUint32(off+per*4,true)}
+const fat=[];
+for(const sid of difat){const off=sectorOff(sid);
+for(let i=0;i<sectorSize/4;i++)fat.push(dv.getUint32(off+i*4,true))}
+const readChain=(start,size)=>{const chunks=[];let sid=start,g=0,total=0;
+while(sid<0xFFFFFFFA&&g++<100000){const off=sectorOff(sid);
+if(off>=b.length)break;chunks.push(b.subarray(off,Math.min(off+sectorSize,b.length)));
+total+=sectorSize;if(size&&total>=size)break;sid=fat[sid]}
+const out=new Uint8Array(chunks.reduce((a,c)=>a+c.length,0));let p=0;
+for(const c of chunks){out.set(c,p);p+=c.length}
+return size?out.subarray(0,size):out};
+const dirBytes=readChain(firstDir);
+const entries=[];
+for(let off=0;off+128<=dirBytes.length;off+=128){
+const dd=new DataView(dirBytes.buffer,dirBytes.byteOffset+off,128);
+const nameLen=dd.getUint16(64,true);if(nameLen<2)continue;
+const name=new TextDecoder('utf-16le').decode(dirBytes.subarray(off,off+nameLen-2));
+entries.push({name,type:dirBytes[off+66],start:dd.getUint32(116,true),
+size:Number(dd.getBigUint64(120,true))})}
+const root=entries.find(e=>e.type===5);
+const miniStream=root?readChain(root.start,root.size):new Uint8Array(0);
+const miniFatBytes=firstMiniFat<0xFFFFFFFA?readChain(firstMiniFat):new Uint8Array(0);
+const miniFat=[];{const md=new DataView(miniFatBytes.buffer,miniFatBytes.byteOffset,miniFatBytes.byteLength);
+for(let i=0;i+4<=miniFatBytes.length;i+=4)miniFat.push(md.getUint32(i,true))}
+const readMini=(start,size)=>{const chunks=[];let sid=start,g=0,total=0;
+while(sid<0xFFFFFFFA&&g++<100000){const off=sid*miniSize;
+if(off>=miniStream.length)break;chunks.push(miniStream.subarray(off,Math.min(off+miniSize,miniStream.length)));
+total+=miniSize;if(total>=size)break;sid=miniFat[sid]}
+const out=new Uint8Array(chunks.reduce((a,c)=>a+c.length,0));let p=0;
+for(const c of chunks){out.set(c,p);p+=c.length}
+return out.subarray(0,size)};
+const streams=new Map();
+for(const e of entries){if(e.type!==2)continue;
+streams.set(e.name,e.size<miniCutoff?readMini(e.start,e.size):readChain(e.start,e.size))}
+return streams}
+function cleanDocText(s){return s.replace(/\r/g,'\n').replace(/[\x0b\x0c]/g,'\n')
+.replace(/\x07/g,'\n').replace(/[\x00-\x08\x0e-\x1f\x7f]/g,'')
+.split('\n').map(x=>x.replace(/[ \t\u00a0]+/g,' ').trim()).filter(Boolean).join('\n')}
+function heuristicText(bytes){
+const cands=[];
+try{const s=new TextDecoder('utf-16le').decode(bytes);
+const runs=s.match(/[\u4e00-\u9fffA-Za-z0-9，。；：、？！（）()《》“”‘’·\s.,;:?!%+\-/]{8,}/g)||[];
+cands.push(runs.join('\n'))}catch(e){}
+try{const s=decodeTextBytes(bytes);
+const runs=s.match(/[\u4e00-\u9fff][\u4e00-\u9fffA-Za-z0-9，。；：、？！（）()\s.,;:?!%+\-/]{7,}/g)||[];
+cands.push(runs.join('\n'))}catch(e){}
+cands.sort((a,b)=>(b.match(/[\u4e00-\u9fff]/g)||[]).length-(a.match(/[\u4e00-\u9fff]/g)||[]).length);
+return cleanDocText(cands[0]||'')}
+function extractDoc(buf){
+const streams=oleStreams(buf);
+const wd=streams.get('WordDocument');
+if(!wd)throw new Error('老.doc 里没找到正文流');
+const dv=new DataView(wd.buffer,wd.byteOffset,wd.byteLength);
+const flags=dv.getUint16(10,true);
+if(flags&0x0100)throw new Error('这个.doc 有密码/已加密，先解密再导入');
+const table=streams.get(flags&0x0200?'1Table':'0Table')||streams.get('0Table')||streams.get('1Table');
+const ccpText=wd.length>80?dv.getUint32(76,true):0;
+try{
+if(!table||wd.length<426)throw new Error('no clx');
+const fcClx=dv.getUint32(418,true),lcbClx=dv.getUint32(422,true);
+if(!lcbClx||fcClx+lcbClx>table.length)throw new Error('bad clx');
+const td=new DataView(table.buffer,table.byteOffset,table.byteLength);
+let pos=fcClx;const end=fcClx+lcbClx;let plc=null;
+while(pos<end){const kind=table[pos];
+if(kind===0x01){const cb=td.getUint16(pos+1,true);pos+=3+cb}
+else if(kind===0x02){const lcb=td.getUint32(pos+1,true);plc={start:pos+5,lcb};break}
+else break}
+if(!plc)throw new Error('no pcdt');
+const n=Math.floor((plc.lcb-4)/12);if(n<1||n>100000)throw new Error('bad pieces');
+const cpAt=i=>td.getUint32(plc.start+i*4,true);
+const pcdBase=plc.start+(n+1)*4;let text='';
+for(let i=0;i<n;i++){let cp0=cpAt(i),cp1=cpAt(i+1);
+if(ccpText&&cp0>=ccpText)break;
+if(ccpText)cp1=Math.min(cp1,ccpText);
+const chars=cp1-cp0;if(chars<=0)continue;
+const fcRaw=td.getUint32(pcdBase+i*8+2,true),compressed=!!(fcRaw&0x40000000);
+const fc=fcRaw&0x3FFFFFFF;
+if(compressed){const off=Math.floor(fc/2),bytes=wd.subarray(off,off+chars);
+text+=decodeTextBytes(bytes)}
+else{const bytes=wd.subarray(fc,fc+chars*2);
+text+=new TextDecoder('utf-16le').decode(bytes)}}
+const cleaned=cleanDocText(text);
+if(cleaned.replace(/\s/g,'').length>=10)return cleaned;
+throw new Error('empty doc text');
+}catch(e){
+if(/密码|加密/.test(e.message))throw e;
+const h=heuristicText(wd);
+if(h.replace(/\s/g,'').length>=10)return h;
+throw new Error('老.doc 没提取到文字，可能已损坏或加密')}}
+function biffString(bytes,off,wide){
+const dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+const cch=dv.getUint16(off,true);let p=off+2;const flags=bytes[p++];
+const rich=flags&0x08,ext=flags&0x04,is16=flags&0x01;
+let runs=0,extSize=0;
+if(rich){runs=dv.getUint16(p,true);p+=2}
+if(ext){extSize=dv.getUint32(p,true);p+=4}
+let s='';
+if(is16||wide){s=new TextDecoder('utf-16le').decode(bytes.subarray(p,p+cch*2));p+=cch*2}
+else{s=decodeTextBytes(bytes.subarray(p,p+cch));p+=cch}
+p+=runs*4+extSize;
+return[s,p]}
+function extractXls(buf){
+const streams=oleStreams(buf);
+const wb=streams.get('Workbook')||streams.get('Book');
+if(!wb)throw new Error('老.xls 里没找到工作簿');
+const dv=new DataView(wb.buffer,wb.byteOffset,wb.byteLength);
+let shared=[];const rows=new Map();let pendingFormula=null;
+const setCell=(r,c,v)=>{if(v===''||v===null||v===undefined)return;
+if(!rows.has(r))rows.set(r,new Map());rows.get(r).set(c,String(v).trim())};
+const rkVal=rk=>{let v;
+if(rk&2)v=rk>>2;
+else{const tmp=new ArrayBuffer(8),td=new DataView(tmp);
+td.setUint32(4,rk&0xFFFFFFFC,true);v=td.getFloat64(0,true)}
+return rk&1?v/100:v};
+let pos=0;
+while(pos+4<=wb.length){const type=dv.getUint16(pos,true),len=dv.getUint16(pos+2,true);
+const data=wb.subarray(pos+4,pos+4+len);
+const dd=new DataView(data.buffer,data.byteOffset,data.byteLength);
+try{
+if(type===0x00FC){shared=[];let p=8;const unique=dd.getUint32(4,true);
+for(let i=0;i<unique&&p<data.length;i++){const[s,np]=biffString(data,p);shared.push(s);p=np}}
+else if(type===0x00FD)setCell(dd.getUint16(0,true),dd.getUint16(2,true),shared[dd.getUint32(6,true)]??'');
+else if(type===0x0203)setCell(dd.getUint16(0,true),dd.getUint16(2,true),dd.getFloat64(6,true));
+else if(type===0x027E)setCell(dd.getUint16(0,true),dd.getUint16(2,true),rkVal(dd.getUint32(6,true)));
+else if(type===0x00BD){const r=dd.getUint16(0,true),c0=dd.getUint16(2,true);
+const cLast=dd.getUint16(len-2,true);
+for(let c=c0;c<=cLast;c++)setCell(r,c,rkVal(dd.getUint32(4+(c-c0)*6+2,true)))}
+else if(type===0x0204){const[s]=biffString(data,6);setCell(dd.getUint16(0,true),dd.getUint16(2,true),s)}
+else if(type===0x0006){pendingFormula=[dd.getUint16(0,true),dd.getUint16(2,true)];
+const res=dd.getFloat64(6,true);
+if(!(data[12]===0xFF&&data[13]===0xFF))setCell(pendingFormula[0],pendingFormula[1],res)}
+else if(type===0x0207&&pendingFormula){const[s]=biffString(data,0);
+setCell(pendingFormula[0],pendingFormula[1],s);pendingFormula=null}
+}catch(e){}
+pos+=4+len}
+const lines=[...rows.keys()].sort((a,b)=>a-b).map(r=>
+[...rows.get(r).keys()].sort((a,b)=>a-b).map(c=>rows.get(r).get(c)).filter(Boolean).join(' '))
+.filter(Boolean);
+if(!lines.length)throw new Error('老.xls 里没提取到文字');
+return lines.join('\n')}
+function extractPpt(buf){
+const streams=oleStreams(buf);
+const doc=streams.get('PowerPoint Document');
+if(!doc)throw new Error('老.ppt 里没找到幻灯片流');
+const lines=[];const dv=new DataView(doc.buffer,doc.byteOffset,doc.byteLength);
+const walk=(start,end,depth)=>{let pos=start;
+while(pos+8<=end&&depth<12){const ver=dv.getUint16(pos,true)&0x0F,
+type=dv.getUint16(pos+2,true),len=dv.getUint32(pos+4,true);
+if(len>end-pos-8)break;
+const data=doc.subarray(pos+8,pos+8+len);
+if(type===4000){const t=cleanDocText(new TextDecoder('utf-16le').decode(data));if(t)lines.push(t)}
+else if(type===4008){const t=cleanDocText(decodeTextBytes(data));if(t)lines.push(t)}
+else if(ver===0x0F)walk(pos+8,pos+8+len,depth+1);
+pos+=8+len}};
+walk(0,doc.length,0);
+const dedup=lines.filter((x,i)=>x&&x!==lines[i-1]);
+if(!dedup.length){const h=heuristicText(doc);if(h)return h;
+throw new Error('老.ppt 里没提取到文字')}
+return dedup.join('\n')}
+async function extractZipFamily(buf,name){
+const z=await zipMap(buf);const keys=[...z.map.keys()];
+if(keys.includes('word/document.xml'))return extractDocx(buf);
+if(keys.some(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)))return extractXlsx(buf);
+if(keys.some(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)))return extractPptx(buf);
+if(keys.includes('content.xml'))return extractOdf(buf);
+const inner=keys.filter(k=>/\.(docx?|xlsx?|pptx?|pdf|txt|md|csv|tsv|rtf|html?|xhtml|xml|odt|ods|odp|json|jsonl)$/i.test(k)
+&&!/(__MACOSX|\/docProps\/|\/meta\.xml$)/i.test(k));
+const parts=[];
+for(const k of inner.slice(0,200)){try{
+const bytes=await z.read(z.map.get(k));
+const t=await extractBytesText(k.split('/').pop(),bytes);
+if(t&&t.trim())parts.push(t)}catch(e){}}
+if(parts.length)return parts.join('\n');
+throw new Error('压缩包里没找到能解析的题库文件（docx/doc/xlsx/pptx/pdf/txt 等）')}
+async function extractBytesText(name,buf){
+const b=buf instanceof Uint8Array?buf:new Uint8Array(buf);
+const ext=(String(name).split('.').pop()||'').toLowerCase();
+const head=latin1(b.subarray(0,Math.min(b.length,4096)));
+if(b.length>=4&&b[0]===0x50&&b[1]===0x4B&&b[2]===0x03&&b[3]===0x04)return extractZipFamily(b,name);
+if(head.startsWith('%PDF'))return extractPdf(b);
+if(b.length>=8&&b[0]===0xD0&&b[1]===0xCF&&b[2]===0x11&&b[3]===0xE0){
+const streams=oleStreams(b);
+if(streams.has('WordDocument'))return extractDoc(b);
+if(streams.has('Workbook')||streams.has('Book'))return extractXls(b);
+if(streams.has('PowerPoint Document'))return extractPpt(b);
+let best='';
+for(const[,data]of streams){const h=heuristicText(data);
+if(h.length>best.length)best=h}
+if(best.replace(/\s/g,'').length>=10)return best;
+throw new Error('老版 Office 文件里没提取到文字')}
+if(/^\s*\{\\rtf/.test(head)||ext==='rtf')return extractRtf(decodeTextBytes(b));
+if(ext==='csv')return extractCsv(decodeTextBytes(b),',');
+if(ext==='tsv')return extractCsv(decodeTextBytes(b),'\t');
+if(['html','htm','xhtml','mhtml','mht','xml','svg'].includes(ext)||/^\s*<(?:!doctype\s+html|html|head|body|div|p)[\s>]/i.test(head))
+return extractHtml(decodeTextBytes(b));
+if(['txt','md','markdown','text','log','rst','tex','org','ini','yaml','yml','json','jsonl','srt','vtt',''].includes(ext))
+return decodeTextBytes(b);
+const asText=decodeTextBytes(b);
+const printable=(asText.match(/[\u4e00-\u9fffA-Za-z0-9\s，。；：、？！,.!?;:()（）%]/g)||[]).length;
+if(asText.length&&printable/asText.length>0.7)return asText;
+throw new Error('不支持.'+ext+'，可导入 doc/docx/xls/xlsx/ppt/pptx/pdf/txt/md/csv/rtf/html/odt/ods/odp/epub/zip/json')}
+async function extractFileText(file){return extractBytesText(file.name,await file.arrayBuffer())}
+const Q_START=/^\s*(?:【[^】]{1,12}】\s*)?(?:第\s*)?(\d{1,4})\s*[.、．)）:：]\s*(.*)$/;
+const OPT_START=/^\s*([A-Ea-e])\s*[.、．)）:：]\s*(.*)$/;
+const ANS_LINE=/^\s*(?:【?答案】?|正确答案|参考答案|Answer)\s*[:：]?\s*([A-Ea-e对错√×TFtf]+)\s*$/;
+const EXP_LINE=/^\s*(?:【?解析】?|解释|说明)\s*[:：]\s*(.*)$/;
+
+const META_LABELS='难度系数|难度等级|难度|区分度|知识点编号|知识点|知识要点|考点编号|考点|考查内容|考查目标|考查点|考查|所属章节|章节编号|章节|来源|出处|题型|题目类型|题干类型|分值|分数|能力要求|认知层次|认知水平|教学目标|学习目标|页码|题目编号|试题编号|题目ID|试题ID|题号|编号|ID|课程名称|课程|科目|学科|适用专业|适用年级|适用对象|命题人|作者|年份|年度|学期|学校|学院|专业|年级|标签|关键词|重要程度|重要性|掌握程度|层次|等级|类别|分类|所属单元|单元|模块|专题|大纲要求|大纲|教材|参考教材|试卷名称|考试名称|试卷|版本|更新时间|创建时间|正确率|答对率|得分率|平均分|使用次数|备注';
+const META_RE=new RegExp('(?:'+META_LABELS+')','i');
+function cleanMeta(v){let t=String(v??'').replace(/ /g,' ').trim();if(!t)return'';
+ t=t.replace(/^[【\[(（]\s*(?:单项选择题|多项选择题|选择题|判断题|是非题|填空题|简答题|名词解释|论述题|案例分析题|单选题|多选题|判断|选择)\s*[】\])）]\s*/,'');
+ t=t.replace(/^(?:题目|题干|问题)\s*[:：]\s*/,'');
+ t=t.replace(/^\d{1,4}\s*[.、．)）]\s+(?=[\u4e00-\u9fff【《“])|^\d{1,4}[、．)）]\s*(?=[\u4e00-\u9fff])/,'');
+ t=t.replace(new RegExp('[【\\[(（]\\s*(?:'+META_LABELS+')\\s*[:：=][^】\\])）]*[】\\])）]','gi'),' ');
+ if(/[|｜]/.test(t)){const seg=t.split(/[|｜]/),keep=[seg[0]];
+  for(const x of seg.slice(1)){const y=x.trim();if(!y)continue;
+   if(new RegExp('^(?:'+META_LABELS+')\\s*[:：=]','i').test(y)||/不区分|无知识点|^\d{6,}$/.test(y)||(y.length<=14&&/(知识点|难度|章节|来源|编号|考点|题型)/.test(y)))continue;
+   keep.push(x)}
+  t=keep.join(' | ')}
+ let m;const leadRe=new RegExp('^(?:'+META_LABELS+')\\s*[:：=]\\s*[^，,；;。？?\\s|｜]{1,24}\\s*[，,；;、]?\\s*','i');
+ while((m=t.match(leadRe))&&t.length>m[0].length+4)t=t.slice(m[0].length).trim();
+ const tail=t.match(new RegExp('^([\\s\\S]{4,}?)(?:\\s+|(?<=[。？?！!])\\s*|[；;，,、/／·•\\-—]\\s*)(?:'+META_LABELS+')\\s*(?:[:：=]|\\s+(?=[\\d易中难简]))','i'));
+ if(tail)t=tail[1].trim();
+ else if(new RegExp('^(?:'+META_LABELS+')\\s*(?:[:：=]|\\s+(?=[\\d易中难简]))','i').test(t))return'';
+ t=t.replace(/\b\d{12,}\b/g,' ');
+ t=t.replace(/[（(]\s*\d+(?:\.\d+)?\s*分\s*[)）]\s*$/,'');
+ t=t.replace(/\s+\d+(?:\.\d+)?\s*分\s*$/,'');
+ t=t.replace(/\s*(?:不区分知识点|无知识点|知识点不区分)\s*$/,'');
+ t=t.replace(/\s+/g,' ').replace(/[\s|｜;；,，、]+$/,'').trim();
+ return t}
+function isMetaLine(line){const t=String(line||'').trim();if(!t)return true;
+ if(/^(?:第?\d+\s*页|[-—]\s*\d+\s*[-—]|Page\s*\d+)$/i.test(t))return true;
+ if(new RegExp('^(?:'+META_LABELS+')\\s*(?:[:：=]|\\s+(?=[\\d易中难简]))','i').test(t))return true;
+ if(/^(?:不区分知识点|无知识点)$/.test(t)||/^\d{12,}$/.test(t))return true;
+ if(/^[一二三四五六七八九十百]+[、.．]\s*[^。？?]{0,40}(?:选择题|判断题|是非题|填空题|简答题|名词解释|论述题|案例分析|单选|多选|判断|填空)/.test(t)&&t.length<=60)return true;
+ if(/^《[^》]+》[^。？?]{0,40}(?:题|试卷|题库)/.test(t)&&t.length<=60)return true;
+ if(/^[^。？?]{0,40}(?:期末考试|期中考试|模拟试卷|考试试卷|试题库|题库|试卷)\s*$/.test(t)&&t.length<=40)return true;
+ if(/^(?:满分|总分|考试时间|答题时间|注意事项|答题要求|考试要求)\s*[:：]/.test(t))return true;
+ if(/^(?:每题|每小题|共)\s*\d+\s*(?:分|题)/.test(t)&&t.length<=60)return true;
+ if(/^第[一二三四五六七八九十百\d]+[章节单元部分]\s*[^。？?]{0,30}$/.test(t)&&t.length<=40)return true;
+ const heads=(t.match(/题干|题目|选项|正确答案|答案|解析|难度|知识点|章节|来源|题型|分值/g)||[]).length;
+ if(heads>=3&&t.length<=90&&!/^[\d【]/.test(t)&&/^(?:序号|编号|题干|题目|问题|选项|答案|解析)/.test(t)&&!/[？?。]/.test(t))return true;
+ return false}
+function cleanQuestion(q){if(!q||typeof q!=='object')return q;
+ q.stem=cleanMeta(q.stem||q.question||q.title||'');
+ if(Array.isArray(q.options)){const o={};q.options.forEach((v,i)=>{o['ABCDE'[i]]=cleanMeta(String(v).replace(/^\s*[A-Ea-e]\s*[.、．)）:：]\s*/,''))});q.options=o}
+ else if(q.options&&typeof q.options==='object'){for(const k of Object.keys(q.options))q.options[k]=cleanMeta(String(q.options[k]??'').replace(/^\s*[A-Ea-e]\s*[.、．)）:：]\s*/,''));
+  q.options=Object.fromEntries(Object.entries(q.options).sort().filter(([,v])=>v))}
+ else q.options={};
+ q.explain=cleanMeta(q.explain||q.explanation||'');
+ q.answer=String(q.answer||'').trim().toUpperCase();
+ return q}
+function extractInlineAnswer(text){const t=String(text||'');
+ const mm=t.match(/(?:【?答案】?|正确答案|参考答案)\s*(?:是|为)?\s*[:：]?\s*([A-Ea-e对错√×])(?![A-Za-z])/);
+ if(mm&&mm.index>=4)return[(t.slice(0,mm.index)+' '+t.slice(mm.index+mm[0].length)).trim(),mm[1].toUpperCase()];
+ return[t,'']}
+function splitInline(text){const parts=text.split(/(?<![A-Za-z])([A-E])\s*[.、．)）]\s*/);
+ if(parts.length>=5&&parts[1]==='A'){const opts={};
+  for(let i=1;i<parts.length-1;i+=2)opts[parts[i]]=cleanMeta(parts[i+1]);
+  return[cleanMeta(parts[0]),opts]}
+ return[cleanMeta(text),{}]}
+function parseQuestions(text){
+ text=String(text||'').replace(/\r\n?/g,'\n')
+  .replace(/^[ \t]*(?:我的答案|作答|学生答案|得分|本题得分|教师批语|批语|评语)\s*[:：][^\n]*$/gm,'')
+  .replace(/(?:我的答案|作答|学生答案)\s*[:：]\s*[A-Ea-e对错√×]+\s*[；;，,]?\s*/g,'')
+  .replace(/答案解析\s*[:：]/g,'解析：')
+  .replace(/((?:正确答案|参考答案|答案)\s*[:：]\s*[A-Ea-e对错√×]+)\s*[；;]/g,'$1\n')
+  .replace(/([（(]\s*(?:单选题|多选题|判断题|填空题|简答题|名词解释|论述题|案例分析题?)\s*[,，]?\s*\d*(?:\.\d+)?\s*分?\s*[)）])/g,'')
+  .replace(/【(?:单选题|多选题|判断题|填空题|简答题|名词解释|论述题|案例分析题?)】/g,'');const answerKey={};
+ const m=text.match(/(?:参考答案|答案汇总|答案)\s*[:：]?\s*\n?((?:\s*\d{1,4}\s*[.、．)）:：]?\s*[A-Ea-e][\s,，;；]*)+)\s*$/);
+ if(m&&(m[1].match(/\d/g)||[]).length>=3){
+  for(const a of m[1].matchAll(/(\d{1,4})\s*[.、．)）:：]?\s*([A-Ea-e])/g))answerKey[+a[1]]=a[2].toUpperCase();
+  text=text.slice(0,m.index)}
+ const questions=[];let cur=null;
+ const finish=()=>{if(cur&&cur.stem){
+   if(!cur.answer){const fields=[['stem',null],['explain',null],
+     ...Object.keys(cur.options).sort().reverse().map(k=>['options',k])];
+    for(const[fk,kk]of fields){const val=kk?cur.options[kk]:cur[fk];if(!val)continue;
+     const mm=val.match(/(?:【?答案】?|正确答案|参考答案)\s*[:：]?\s*([A-Ea-e])(?![A-Za-z])/);
+     if(mm&&(fk!=='stem'||mm.index>=4)){cur.answer=mm[1].toUpperCase();
+      const cleaned=(val.slice(0,mm.index)+' '+val.slice(mm.index+mm[0].length)).trim();
+      if(kk)cur.options[kk]=cleaned;else cur[fk]=cleaned;break}}}
+   cleanQuestion(cur);
+   if(!cur.stem||(/^(?:单项选择题|多项选择题|选择题|判断题|是非题|填空题|简答题|名词解释|论述题|单选题|多选题)$/.test(cur.stem)&&!Object.keys(cur.options).length&&!cur.answer)){cur=null;return}
+   if(!cur.answer&&answerKey[cur.num])cur.answer=answerKey[cur.num];
+   if(!cur.answer){const mm=cur.stem.match(/[（(]\s*(?:答案\s*[:：]?\s*)?([A-E])\s*[)）]\s*$/);
+    if(mm){cur.answer=mm[1];cur.stem=cur.stem.slice(0,mm.index).trim()}}
+   if(!cur.answer){const fields=[['explain',null],['stem',null],
+     ...Object.keys(cur.options).sort().reverse().map(k=>['options',k])];
+    for(const[fk,kk]of fields){const val=kk?cur.options[kk]:cur[fk];if(!val)continue;
+     const mm=val.match(/(?:【?答案】?|正确答案|参考答案)\s*[:：]?\s*([A-Ea-e])(?![A-Za-z])\s*(?:解析\s*[:：]\s*([\s\S]*))?$/);
+     if(mm){cur.answer=mm[1].toUpperCase();
+      const cleaned=val.slice(0,mm.index).trim();
+      if(kk)cur.options[kk]=cleaned;else cur[fk]=cleaned;
+      if(mm[2]&&fk!=='explain')cur.explain=(cur.explain+' '+mm[2]).trim();
+      break}}}
+   if(['对','错','√','×'].includes(cur.answer)){
+    const want=['对','√'].includes(cur.answer)?'对':'错';
+    const hit=Object.keys(cur.options).find(k=>cur.options[k]===want);
+    if(hit)cur.answer=hit;
+    else if(!Object.keys(cur.options).length){cur.options={A:'对',B:'错'};cur.answer=want==='对'?'A':'B'}}
+   cur.options=Object.fromEntries(Object.entries(cur.options).sort().filter(([,v])=>v));
+   questions.push(cur)}
+  cur=null};
+ for(const raw of text.split('\n')){const line=raw.trim();if(!line||isMetaLine(line))continue;let mm;
+  if(cur&&cur._awaitAns&&/^[A-Ea-e]$/.test(line)){cur.answer=line.toUpperCase();cur._awaitAns=false;continue}
+  if(cur&&/^(?:【?答案】?|正确答案|参考答案)\s*[:：]?$/.test(line)){cur._awaitAns=true;continue}
+  if(cur&&(mm=line.match(ANS_LINE))){cur.answer=mm[1].toUpperCase();continue}
+  if(cur&&(mm=line.match(EXP_LINE))){const ex=cleanMeta(mm[1]);if(ex)cur.explain=(cur.explain+' '+ex).trim();continue}
+  if((mm=line.match(Q_START))&&(!cur||Object.keys(cur.options).length||cur.answer||+mm[1]===cur.num+1)){
+   finish();const[rawStem,inlineAns]=extractInlineAnswer(mm[2].trim());
+   const[stem,opts]=splitInline(rawStem);
+   cur={num:+mm[1],stem,options:opts,answer:inlineAns,explain:''};continue}
+  if(cur&&(mm=line.match(OPT_START))&&(!cur.answer||!(mm[1].toUpperCase() in cur.options))){
+   const letter=mm[1].toUpperCase();let[content,optAns]=extractInlineAnswer(mm[2].trim());
+   if(optAns&&!cur.answer)cur.answer=optAns;
+   const[,more]=splitInline(letter+'. '+content);
+   if(Object.keys(more).length>1)Object.assign(cur.options,more);else cur.options[letter]=cleanMeta(content);
+   continue}
+  const[lineNoAns,lineAns]=extractInlineAnswer(line);
+  const cleaned=cleanMeta(lineNoAns);if(!cleaned){if(cur&&lineAns&&!cur.answer)cur.answer=lineAns;continue}
+  if(cur&&lineAns&&!cur.answer)cur.answer=lineAns;
+  if(!cur)cur={num:questions.length+1,stem:cleaned,options:{},answer:lineAns,explain:''};
+  else if(Object.keys(cur.options).length&&!cur.answer){
+   const last=Object.keys(cur.options).sort().pop();cur.options[last]=cleanMeta(cur.options[last]+' '+cleaned)}
+  else if(!Object.keys(cur.options).length){const[stem,opts]=splitInline(lineNoAns);
+   if(Object.keys(opts).length){if(stem)cur.stem=cleanMeta(cur.stem+' '+stem);Object.assign(cur.options,opts)}
+   else cur.stem=cleanMeta(cur.stem+' '+cleaned)}
+  else cur.explain=cleanMeta(cur.explain+' '+cleaned)}
+ finish();questions.forEach((q,i)=>q.id=i+1);return questions}
+const SAMPLE=`1. 流行病学中，发病率的分母是？
+A. 观察期间的平均人口数
+B. 期末人口数
+C. 患病人数
+D. 死亡人数
+答案：A
+解析：发病率=新发病例数/观察人时或平均人口。
+2. 下列哪项属于一级预防？
+A. 早期筛检
+B. 疫苗接种
+C. 康复治疗
+D. 并发症处理
+答案：B
+解析：一级预防是病因预防，如接种疫苗。
+3. 相对危险度 RR=1 表示？
+A. 暴露是保护因素
+B. 暴露是危险因素
+C. 暴露与疾病无关联
+D. 无法判断
+答案：C
+解析：RR=1 说明暴露组与非暴露组发病风险相同。`;
+if(typeof module!=='undefined')module.exports={parseQuestions,cleanMeta,cleanQuestion,isMetaLine,extractInlineAnswer,extractDocx,extractPdf,extractDoc,extractXls,extractPpt,extractXlsx,extractPptx,extractOdf,extractRtf,extractHtml,extractCsv,extractBytesText,extractFileText,decodeTextBytes,SAMPLE};
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+let bank=load('quiz_bank',[]),wrong=load('quiz_wrong',[]),doneTotal=load('quiz_done',0);
+bank.forEach(q=>{cleanQuestion(q);q.subject=String(q.subject||'未分类').trim()||'未分类'});
+try{localStorage.setItem('quiz_bank',JSON.stringify(bank))}catch(e){}
+let selectedSubject=load('quiz_subject','全部');if(typeof selectedSubject!=='string')selectedSubject='全部';
+let wrongSet=new Set(wrong),bankById=new Map(bank.map(q=>[q.id,q]));
+let mem=load('quiz_mem',{});if(!mem||typeof mem!=='object'||Array.isArray(mem))mem={};
+Object.keys(mem).forEach(k=>{if(mem[k]!=='know'&&mem[k]!=='dont')delete mem[k]});
+let progresses=load('quiz_progresses',{});if(!progresses||typeof progresses!=='object'||Array.isArray(progresses))progresses={};
+const progKey=(subject,m)=>subject+'\u0001'+m;
+(function(){const old=load('quiz_progress',null);
+ if(old&&old.ids&&old.ids.length&&old.subject&&old.mode&&!progresses[progKey(old.subject,old.mode)])
+  progresses[progKey(old.subject,old.mode)]={...old,updated:old.updated||1}})();
+function pruneProgresses(){const ids=new Set(bank.map(q=>q.id));
+ for(const k of Object.keys(progresses)){const p=progresses[k];
+  if(!p||!Array.isArray(p.ids)){delete progresses[k];continue}
+  p.ids=p.ids.filter(id=>ids.has(id));
+  if(!p.ids.length){delete progresses[k];continue}
+  p.idx=Math.max(0,Math.min(p.idx||0,p.ids.length-1))}}
+pruneProgresses();try{localStorage.setItem('quiz_progresses',JSON.stringify(progresses))}catch(e){}
+const subjectOf=q=>String(q.subject||'未分类').trim()||'未分类';
+function subjectStats(){const m=new Map();
+ for(const q of bank){const k=subjectOf(q);if(!m.has(k))m.set(k,{name:k,n:0,wrong:0});
+  const o=m.get(k);o.n++;if(wrongSet.has(q.id))o.wrong++}
+ return[...m.values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'zh'))}
+function filteredBank(){return selectedSubject==='全部'?bank:bank.filter(q=>subjectOf(q)===selectedSubject)}
+const PRESET_SUBJECTS=['流行病学','卫生统计学','环境卫生学','职业卫生学','营养与食品卫生学','毒理学','儿少卫生学','妇幼保健学','社会医学','卫生法学'];
+function renderSubjects(){
+ const subs=subjectStats();
+ if(selectedSubject!=='全部'&&!subs.some(o=>o.name===selectedSubject))selectedSubject='全部';
+ const pool=filteredBank(),poolWrong=pool.filter(q=>wrongSet.has(q.id)).length;
+ $('subjHint').textContent=bank.length?`当前：${selectedSubject} · ${pool.length} 题 · 错题 ${poolWrong} 题。选「全部」就是所有科混刷。`:'还没导入题库，去「导入」把各科的题都导进来。';
+ const mk=pool.filter(q=>mem[q.id]==='know').length,md=pool.filter(q=>mem[q.id]==='dont').length;
+ if($('memHint'))$('memHint').textContent=pool.length?`答案直接显示 · 已会 ${mk} · 不会 ${md} · 未标记 ${pool.length-mk-md}`:'答案解析直接显示，照着背';
+ if($('memDontHint'))$('memDontHint').textContent=md?`「${selectedSubject}」有 ${md} 题不会，专背这些`:'还没有标记不会的题，先背一遍标记';
+ $('subjectChips').innerHTML=[{name:'全部',n:bank.length},...subs].map(o=>
+  `<button class="chip${o.name===selectedSubject?' on':''}" data-subj="${esc(o.name)}">${esc(o.name)}<small>${o.n}题</small></button>`).join('');
+ const importNames=[...new Set([...subs.map(o=>o.name),...PRESET_SUBJECTS])];
+ $('importChips').innerHTML=importNames.map(n=>`<button class="chip" data-fill="${esc(n)}">${esc(n)}</button>`).join('');
+ $('subjectManage').innerHTML=subs.length?subs.map(o=>
+  `<div class="subjrow"><div class="nm">${esc(o.name)}<small>${o.n} 题 · 错题 ${o.wrong} 题</small></div>
+   <button class="gray" data-rename="${esc(o.name)}">改名</button>
+   <button class="line" data-del="${esc(o.name)}">删除</button></div>`).join('')
+  :'<p class="hint">还没有科目，导入题库后这里可以改名或删除某一科。</p>';
+ if($('shareAllHint'))$('shareAllHint').textContent=bank.length?`全部 ${bank.length} 题 · 分享链接或文件，也能粘贴链接导入`:'还没有题库，先导入再分享';
+ if($('shareSubjectHint'))$('shareSubjectHint').textContent=selectedSubject==='全部'?`当前选的是全部 ${bank.length} 题（和分享全部一样）`:`只分享「${selectedSubject}」${pool.length} 题`;
+ const BASE={seq:'按题库顺序一题题来',rand:'打乱顺序抽题',wrong:'专啃没拿下的',exam:'随机 20 题计分'};
+ document.querySelectorAll('#modeList button').forEach(b=>{const m=b.dataset.mode,small=b.querySelector('small');if(!small)return;
+  if(m==='mem'||m==='memDont'){/* 上面已写背诵提示 */}
+  else small.textContent=BASE[m]||small.textContent;
+  const p=progresses[progKey(selectedSubject,m)];
+  if(p&&p.ids&&p.ids.length)small.textContent+=' · '+progressSubjectLabel(p)+' 已刷到第 '+(Math.min(p.idx||0,p.ids.length-1)+1)+' / '+p.ids.length+' 题，点继续'});}
+function selectSubject(name){selectedSubject=name;
+ try{localStorage.setItem('quiz_subject',JSON.stringify(name))}catch(e){}
+ renderSubjects();
+ const n=filteredBank().length;
+ chenSay(name==='全部'?`好宝宝，全部科目混刷，一共 ${n} 题🥰`:`好宝宝，今天刷「${name}」，一共 ${n} 题，小馒头陪你🥰`)}
+let queue=[],idx=0,score=0,answered=false,mode='seq',picked={},finished=false,queueSubject=selectedSubject;
+/* 性能：题库只在导入/清空时写；错题/进度小数据防抖写，答题不全量落盘 */
+function saveBank(){try{localStorage.setItem('quiz_bank',JSON.stringify(bank))}catch(e){msg('⚠️ 本机存储满了，请导出备份后清空旧题库。')}}
+let smallTimer=0;
+function flushSmall(){clearTimeout(smallTimer);
+ try{localStorage.setItem('quiz_wrong',JSON.stringify([...wrongSet]));localStorage.setItem('quiz_mem',JSON.stringify(mem));
+ localStorage.setItem('quiz_done',JSON.stringify(doneTotal));
+ if(queue.length&&!finished)progresses[progKey(queueSubject,mode)]={mode,subject:queueSubject,ids:queue.map(q=>q.id),idx,score,picked,updated:Date.now()};
+ pruneProgresses();
+ localStorage.setItem('quiz_progresses',JSON.stringify(progresses));
+ const last=latestProgress();
+ if(last)localStorage.setItem('quiz_progress',JSON.stringify(last));else localStorage.removeItem('quiz_progress');
+ }catch(e){}}
+function saveSmall(){clearTimeout(smallTimer);smallTimer=setTimeout(flushSmall,250)}
+function deleteProgress(subject,m){delete progresses[progKey(subject,m)]}
+function latestProgress(){let best=null;
+ for(const p of Object.values(progresses))if(p&&p.ids&&p.ids.length&&(!best||(p.updated||0)>(best.updated||0)))best=p;
+ return best}
+function progressSubjectLabel(p){if(!p)return'';
+ const i=Math.max(0,Math.min(p.idx||0,(p.ids||[]).length-1));
+ const q=bankById.get((p.ids||[])[i]),cur=q?subjectOf(q):'';
+ if(p.subject&&p.subject!=='全部')return p.subject;
+ return cur?cur+'（全部混刷）':'全部'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSmall()});
+window.addEventListener('pagehide',flushSmall);
+function stats(){$('nBank').textContent=bank.length;$('nWrong').textContent=wrongSet.size;$('nDone').textContent=doneTotal;renderSubjects();
+ const last=latestProgress(),cb=$('continueBtn');
+ cb.style.display=last?'block':'none';
+ if(last)cb.textContent='继续上次进度：'+progressSubjectLabel(last)+' · '+(MODE_NAME[last.mode]||last.mode)+' 第 '+(Math.min(last.idx||0,last.ids.length-1)+1)+' / '+last.ids.length+' 题 →'}
+function msg(t){$('msg').textContent=t}
+const CHEN_OK=['宝宝太棒啦，这题拿下🥰','对啦对啦，小馒头就知道你会！','稳稳的，继续冲呀宝宝💪','漂亮！这题已经是你的了✨'];
+const CHEN_BAD=['没事宝宝，这题先记错题本，小馒头陪你啃🥺','错了不怕，点「问自带AI解析」一起看。','这题有点绕，记住正确答案，下次反杀它！','宝宝别灰心，错题就是涨分的地方🥰'];
+function chenSay(t){$('chenBubble').textContent=t}
+function go(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+page));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===page));
+ $('qbar').style.display=(page==='quiz'&&queue.length&&!finished)?'block':'none';
+ if(page==='home')stats();
+ window.scrollTo(0,0)}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flushSmall();go(b.dataset.page)}});
+let _deviceAi=null;
+function deviceAi(){if(_deviceAi)return _deviceAi;
+ let key='generic',brand='',name='自带AI';
+ try{if(window.Android&&Android.getDeviceAi){const p=String(Android.getDeviceAi()||'').split('|');
+  if(p.length>=3&&p[0]){key=p[0];brand=p[1];name=p[2]}}}catch(e){}
+ _deviceAi={key,brand,name};return _deviceAi}
+const AI_STYLE={
+ xiaomi:'【小爱同学专属要求】这是文字学习任务，不要用语音助手式简答，不要只报结论或一两句话带过。请用编号标题分段展开，讲到本科生能真正理解、能应付考试为止。',
+ huawei:'【小艺专属要求】请发挥结构化讲解：专业解析里用小表格或分行清单对比每个选项（选项｜对/错｜理由），概念、公式、判断标准分开写清，不要挤成一整段。',
+ honor:'【YOYO专属要求】请分点、分段、一步步推导，不要跳步，不要只给结论；每个选项单独成行判断对错并说明理由，最后再收束考点。',
+ oppo:'【小布助手专属要求·完整性强约束】上次同类回答容易不够完善，这次必须完整回答：禁止省略任何一个选项，禁止只讲正确答案，禁止讲到一半就结束，禁止只复述题库解析。每个错误选项都要点名错因（概念混淆/条件不符/表述错误），并针对我选错的选项专门纠正。结尾必须附「完整性自检」清单，逐项确认专业解析、大白话、考点易错、口诀四部分都已给出、全部选项都已分析；缺任何一项，先补齐再结束。',
+ vivo:'【蓝心小V专属要求】请先写推理链：先圈题干关键词、判断考的是哪个概念，再套定义/公式/标准推导，最后逐选项验证；不要一上来只报答案。',
+ samsung:'【Bixby专属要求】请全程用中文文字长答，不要语音式简答；专业术语第一次出现时附中文解释，不要堆英文缩写。每个选项都要分析，不能只讲正确答案。',
+ meizu:'【Aicy专属要求】请用短句分段讲，但内容必须完整：概念、公式/标准、逐选项对错理由、大白话、考点口诀一个都不能少，不要因为分段短就省略。',
+ google:'【Gemini专属要求】可以用表格对比相近概念和每个选项，但表格之外还要有专业推导、大白话例子、考点易错和口诀，不能只有表格。',
+ doubao:'【豆包专属要求】请用深度思考模式认真推导后再回答，不要秒答只给结论；专业解析要到本科教材深度，逐选项分析，公式/标准写清并代入本题，最后附完整性自检，确认四部分齐全、全部选项都分析到。',
+ deepseek:'【DeepSeek专属要求】请开启深度思考认真推导后再回答，不要只给结论；专业解析要到本科教材深度，核心概念、原理/机制、公式或判断标准写清并代入本题条件推导，逐选项分析对错理由，专门纠正我选错的选项；最后附完整性自检，确认专业解析、大白话、考点易错、口诀四部分齐全、全部选项都分析到，缺项先补齐再结束。',
+ generic:'【自带AI要求】请用编号标题分段完整讲解，不要只给结论，不要省略任何选项。'};
+function askText(q,target){const ai=target==='doubao'?{key:'doubao',brand:'豆包',name:'豆包'}:target==='deepseek'?{key:'deepseek',brand:'DeepSeek',name:'DeepSeek'}:deviceAi();
+ const opts=Object.entries(q.options||{}).map(([k,v])=>k+'. '+v).join('\n');
+ const mine=picked[q.id]?`\n我选了：${picked[q.id]}. ${q.options[picked[q.id]]||''}`:'';
+ const ans=q.answer?`\n正确答案：${q.answer}. ${q.options[q.answer]||''}`:'\n（题库里没标答案，帮我判断，并说明判断依据）';
+ const exp=q.explain?`\n题库解析：${q.explain}`:'';
+ const style=AI_STYLE[ai.key]||AI_STYLE.generic;
+ return `${ai.name}，这题我不会，帮我完整讲讲，不要只用大白话，也不要只给结论。\n科目：${subjectOf(q)}\n题目：${q.stem}\n${opts}${mine}${ans}${exp}\n${style}\n请严格按下面结构完整输出，四部分缺一不可；先核对题库答案是否正确，如有误请明确指出并给出正确判断，不要盲从题库解析，也不要只复述它，要扩展讲解：\n1. 专业解析：用本科专业知识讲清核心概念的定义、原理/机制、公式或判断标准，并把本题条件代进去推导；说明正确答案为什么成立，再逐个分析每一个选项（包括我选的那个）：对/错、理由、属于概念混淆/条件不符/表述错误哪一种；如果我选错了，专门讲我为什么会选错、错在哪一步。\n2. 大白话：再用通俗的话或一个生活例子把上面的专业道理翻译一遍，让零基础也能听懂。\n3. 考点与易错点：提炼本知识点、考试常考角度、容易混淆的相近概念（做对比，讲清区别）、以及下次做题一眼识别的信号/关键词。\n4. 记忆口诀：最后给一个好记的口诀，并用一句话收束本题最核心的判断标准。\n完整性要求：全部选项都要分析到，四部分都要齐全；不确定的地方请标注不确定，不要编造。讲完请自检一遍有没有漏选项或漏部分，漏了就补上再结束。`}
+function addQuestions(qs,append,wrongOldIds,memOld){
+ qs.forEach(q=>{q.options=q.options||{};q.answer=q.answer||'';q.explain=q.explain||'';
+  q.subject=String(q.subject||'未分类').trim()||'未分类'});
+ const idMap=new Map();
+ if(append&&bank.length){let base=Math.max(...bank.map(q=>q.id||0));
+  qs.forEach(q=>{const old=q.id;q.id=++base;idMap.set(old,q.id)});bank=bank.concat(qs)}
+ else{qs.forEach((q,i)=>{const old=q.id;q.id=i+1;idMap.set(old,q.id)});bank=qs;wrongSet=new Set();mem={};progresses={}}
+ if(Array.isArray(wrongOldIds))for(const id of wrongOldIds)if(idMap.has(id))wrongSet.add(idMap.get(id));
+ if(memOld&&typeof memOld==='object')for(const[old,v]of Object.entries(memOld))
+  if(idMap.has(+old)&&(v==='know'||v==='dont'))mem[idMap.get(+old)]=v;
+ bankById=new Map(bank.map(q=>[q.id,q]));return qs.length}
+function finalizeImport(label,total,withAns,breakdown){
+ flushSmall();queue=[];finished=false;pruneProgresses();
+ const names=Object.keys(breakdown);
+ selectedSubject=names.length===1?names[0]:'全部';
+ try{localStorage.setItem('quiz_subject',JSON.stringify(selectedSubject))}catch(e){}
+ saveBank();saveSmall();stats();
+ const bd=names.map(n=>`${n} ${breakdown[n]}题`).join('、');
+ chenSay(names.length===1?`「${names[0]}」导入好啦宝宝，回首页就能刷这一科🥰`:'各科都导入好啦宝宝，回首页选想学的那一科🥰');
+ msg(`✅ ${label}：共导入 ${total} 题（${bd}），有答案 ${withAns} 题，题库共 ${bank.length} 题。回首页选科目开刷。没答案的题只看题不计分。`)}
+function setBank(qs,label,append,wrongOldIds,memOld){
+ const breakdown={};qs.forEach(q=>{const k=String(q.subject||'未分类').trim()||'未分类';breakdown[k]=(breakdown[k]||0)+1});
+ const withAns=qs.filter(q=>q.answer).length;
+ addQuestions(qs,append,wrongOldIds,memOld);
+ finalizeImport(label,qs.length,withAns,breakdown)}
+$('files').addEventListener('change',async e=>{
+ const files=[...e.target.files];if(!files.length)return;
+ const typed=$('subjectInput').value.trim();
+ msg('解析中…大文件稍等一下');
+ try{const groups=[];
+  for(const f of files){
+   const fileSubject=typed||f.name.replace(/\.[^.]+$/,'').trim()||'未分类';
+   if(f.name.toLowerCase().endsWith('.json')){
+    const data=JSON.parse(await f.text()),qs=Array.isArray(data)?data:(data.questions||data.bank||[]);
+    if(!qs.length)throw new Error(f.name+' 里没有题目');
+    qs.forEach(q=>{cleanQuestion(q);if(!q.subject)q.subject=fileSubject});
+    groups.push({qs,wrongOldIds:Array.isArray(data.wrong)?data.wrong:null,memOld:(data.mem&&typeof data.mem==='object')?data.mem:null});
+   }else{const qs=parseQuestions(await extractFileText(f));
+    if(!qs.length)throw new Error(f.name+' 里没解析出题目，请检查格式（编号+选项+答案）。');
+    qs.forEach(q=>q.subject=fileSubject);
+    groups.push({qs,wrongOldIds:null,memOld:null})}}
+  const breakdown={};let total=0,withAns=0;
+  groups.forEach((g,i)=>{
+   g.qs.forEach(q=>{const k=String(q.subject||'未分类').trim()||'未分类';
+    breakdown[k]=(breakdown[k]||0)+1;if(q.answer)withAns++});
+   total+=addQuestions(g.qs,i===0?$('append').checked:true,g.wrongOldIds,g.memOld)});
+  finalizeImport(files.map(f=>f.name).join('、'),total,withAns,breakdown);
+ }catch(err){msg('❌ '+err.message)}
+ e.target.value=''});
+window.importSharedFile=async(name,b64)=>{try{go('import');msg('收到「'+name+'」，解析中…');
+ const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const f=new File([bytes],name);const typed=$('subjectInput').value.trim();
+ const subj=typed||name.replace(/\.[^.]+$/,'').trim()||'未分类';
+ if(name.toLowerCase().endsWith('.json')){const data=JSON.parse(await f.text()),qs=Array.isArray(data)?data:(data.questions||data.bank||[]);
+  if(!qs.length)throw new Error(name+' 里没有题目');qs.forEach(q=>{cleanQuestion(q);if(!q.subject)q.subject=subj});
+  setBank(qs,name,true,Array.isArray(data.wrong)?data.wrong:null,(data.mem&&typeof data.mem==='object')?data.mem:null);return}
+ const qs=parseQuestions(await extractFileText(f));
+ if(!qs.length)throw new Error(name+' 里没解析出题目，请检查格式（编号+选项+答案）。');
+ qs.forEach(q=>q.subject=subj);setBank(qs,name,true);
+ }catch(err){msg('❌ '+err.message)}};
+$('pasteBtn').onclick=()=>{const t=$('paste').value.trim();
+ if(!t)return msg('先粘贴题目文字');
+ const qs=parseQuestions(t);
+ if(!qs.length)return msg('❌ 没解析出题目，请检查格式（编号+选项+答案）。');
+ const subj=$('subjectInput').value.trim()||'未分类';qs.forEach(q=>q.subject=subj);
+ setBank(qs,'粘贴文字',$('append').checked)};
+$('sampleBtn').onclick=()=>{const qs=parseQuestions(SAMPLE);qs.forEach(q=>q.subject='流行病学（示例）');setBank(qs,'示例题（原创示例，非任何出版社原题）',$('append').checked&&bank.length>0)};
+$('subjectChips').addEventListener('click',e=>{const b=e.target.closest('[data-subj]');if(b)selectSubject(b.dataset.subj)});
+$('importChips').addEventListener('click',e=>{const b=e.target.closest('[data-fill]');
+ if(b){$('subjectInput').value=b.dataset.fill;msg('科目已选「'+b.dataset.fill+'」，再选文件导入就归这一科。')}});
+$('subjectManage').addEventListener('click',e=>{
+ const rn=e.target.closest('[data-rename]'),del=e.target.closest('[data-del]');
+ if(rn){const old=rn.dataset.rename,nw=(prompt('把「'+old+'」改名为（改成已有科目名就是合并）：',old)||'').trim();
+  if(!nw||nw===old)return;
+  bank.forEach(q=>{if(subjectOf(q)===old)q.subject=nw});
+  for(const k of Object.keys(progresses)){const p=progresses[k];
+   if(p.subject===old){delete progresses[k];p.subject=nw;progresses[progKey(nw,p.mode)]=p}}
+  if(queueSubject===old)queueSubject=nw;
+  if(selectedSubject===old)selectedSubject=nw;
+  try{localStorage.setItem('quiz_subject',JSON.stringify(selectedSubject))}catch(_){}
+  saveBank();stats();chenSay('改好啦宝宝，现在叫「'+nw+'」🥰')}
+ if(del){const name=del.dataset.del,n=bank.filter(q=>subjectOf(q)===name).length;
+  if(!confirm('删除「'+name+'」的 '+n+' 题？错题本里这一科的也会删。'))return;
+  bank=bank.filter(q=>subjectOf(q)!==name);
+  const ids=new Set(bank.map(q=>q.id));wrongSet=new Set([...wrongSet].filter(id=>ids.has(id)));Object.keys(mem).forEach(k=>{if(!ids.has(+k))delete mem[k]});
+  bankById=new Map(bank.map(q=>[q.id,q]));flushSmall();queue=[];finished=false;
+  for(const k of Object.keys(progresses))if(progresses[k].subject===name)delete progresses[k];
+  pruneProgresses();
+  if(selectedSubject===name)selectedSubject='全部';
+  saveBank();saveSmall();stats();chenSay('「'+name+'」删掉啦宝宝，其他科都在🥰')}});
+function setFs(v){document.documentElement.style.setProperty('--fs',v+'px');
+ $('fontNow').textContent='当前 '+v;localStorage.setItem('quiz_fs',v)}
+$('fontBtn').onclick=()=>{const sizes=[16,17,19,21],
+ cur=parseInt(localStorage.getItem('quiz_fs'))||16;
+ setFs(sizes[(sizes.indexOf(cur)+1)%sizes.length])};
+setFs(parseInt(localStorage.getItem('quiz_fs'))||16);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(m,resume,forceFresh){if(!bank.length){go('import');msg('先导入题库，再开始刷题');return}
+ if(!resume&&!filteredBank().length){alert('「'+selectedSubject+'」还没有题，先导入或换一科');return}
+ flushSmall();finished=false;
+ const saved=resume?latestProgress():(!forceFresh?progresses[progKey(selectedSubject,m)]:null);
+ if(saved&&saved.ids&&saved.ids.length){
+  queue=saved.ids.map(id=>bankById.get(id)).filter(Boolean);
+  if(!queue.length){deleteProgress(saved.subject,saved.mode);saveSmall();return alert('上次进度里的题已经不在题库了')}
+  idx=Math.max(0,Math.min(saved.idx||0,queue.length-1));score=saved.score||0;picked=saved.picked||{};mode=saved.mode||m;
+  queueSubject=saved.subject||selectedSubject;selectedSubject=queueSubject;renderSubjects();
+  chenSay('回来啦宝宝，「'+queueSubject+'」'+(MODE_NAME[mode]||mode)+'接着第 '+(idx+1)+' 题刷🥰');
+ }else{mode=m;picked={};idx=0;score=0;queueSubject=selectedSubject;
+  if(forceFresh)deleteProgress(queueSubject,m);
+  if(m==='wrong'){queue=filteredBank().filter(q=>wrongSet.has(q.id));
+   if(!queue.length)return alert('「'+selectedSubject+'」错题本是空的 🎉')}
+  else if(m==='mem'){queue=filteredBank().slice()}
+  else if(m==='memDont'){queue=filteredBank().filter(q=>mem[q.id]==='dont');
+   if(!queue.length)return alert('「'+selectedSubject+'」还没有标记不会的题，先用背诵模式背一遍标记 🎉')}
+  else{queue=filteredBank().slice();
+   if(m==='rand'||m==='exam')shuffle(queue);
+   if(m==='exam')queue=queue.slice(0,20)}}
+ go('quiz');show()}
+window.start=start;
+$('modeList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.mode)});
+$('continueBtn').onclick=()=>start('seq',true);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function feedbackHtml(q,k){let h='';
+ if(!q.answer)h='<div class="fb">这题导入时没识别到答案，不计分。</div>';
+ else if(k===q.answer)h='<div class="fb">✓ 答对了！'+CHEN_OK[q.id%CHEN_OK.length]+'</div>';
+ else h=`<div class="fb">✕ 答错了，正确答案 ${q.answer}，已加入错题本。${CHEN_BAD[q.id%CHEN_BAD.length]}</div>`;
+ if(q.explain)h+=`<div class="fb">解析：${esc(q.explain)}</div>`;
+ return h}
+const MODE_NAME={exam:'模拟考试',wrong:'错题本',rand:'随机刷',seq:'顺序刷',mem:'背诵模式',memDont:'只背不会的'};
+let memRevealed=false;
+function bindAsk(q){
+ const pb=$('previewBtn');if(pb)pb.onclick=openPreview;
+ $('askXiaoAiBtn').onclick=()=>{const t=askText(q);
+  if(window.Android&&Android.askSystemAi){Android.askSystemAi(t);chenSay('去'+deviceAi().name+'啦宝宝，题目带过去了🥰')}
+  else chenSay('宝宝在手机App里点这个，就能跳自带AI解析🥰')};
+ const db=$('askDoubaoBtn');if(db)db.onclick=()=>{const t=askText(q,'doubao');
+  if(window.Android&&Android.askDoubao){Android.askDoubao(t);chenSay('去豆包啦宝宝，题目带过去了🥰')}
+  else chenSay('宝宝在手机App里点这个，就能跳豆包解析🥰')};
+ const ds=$('askDeepSeekBtn');if(ds)ds.onclick=()=>{const t=askText(q,'deepseek');
+  if(window.Android&&Android.askDeepSeek){Android.askDeepSeek(t);chenSay('去DeepSeek啦宝宝，题目带过去了🥰')}
+  else chenSay('宝宝在手机App里点这个，就能跳DeepSeek解析🥰')};
+}
+
+function openPreview(){if(!queue.length)return;
+ $('previewTitle').textContent='题目列表预览 · '+queueSubject;
+ const isMem=(mode==='mem'||mode==='memDont');
+ const doneN=isMem?queue.filter(q=>mem[q.id]).length:queue.filter(q=>picked[q.id]).length;
+ $('previewMeta').textContent=(MODE_NAME[mode]||mode)+' · 共 '+queue.length+' 题 · 已'+(isMem?'标记':'答')+' '+doneN+' 题，点哪题跳哪题';
+ $('previewList').innerHTML=queue.map((q,i)=>{let cls='qrow',st='未答';
+  if(isMem){if(mem[q.id]==='know'){cls+=' ok';st='✓ 会了'}else if(mem[q.id]==='dont'){cls+=' bad';st='✕ 不会'}else st='未标记'}
+  else if(picked[q.id]){if(q.answer&&picked[q.id]===q.answer){cls+=' ok';st='✓ 答对'}else if(q.answer){cls+=' bad';st='✕ 答错'}else{cls+=' done';st='已答'}}
+  if(i===idx){cls+=' cur';st='当前 · '+st}
+  return `<button class="${cls}" data-jump="${i}"><span class="num">${i+1}</span><span class="stem2">${esc(q.stem)}</span><span class="st">${st}</span></button>`}).join('');
+ $('previewOverlay').classList.add('on');
+ const cur=$('previewList').querySelector('.qrow.cur');if(cur)cur.scrollIntoView({block:'center'})}
+function closePreview(){$('previewOverlay').classList.remove('on')}
+$('previewClose').onclick=closePreview;
+$('previewOverlay').addEventListener('click',e=>{if(e.target.id==='previewOverlay')closePreview()});
+$('previewList').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;
+ idx=+b.dataset.jump;closePreview();flushSmall();show();
+ chenSay('跳到第 '+(idx+1)+' 题啦宝宝🥰')});
+$('previewRestart').onclick=()=>{if(!confirm('「'+queueSubject+'」'+(MODE_NAME[mode]||mode)+'重头开始？这一科这一模式的进度会清掉。'))return;
+ selectedSubject=queueSubject;closePreview();start(mode,false,true)};
+function showMem(keepReveal){
+ const box=$('quiz');box.style.display='block';$('quizEmpty').style.display='none';
+ if(!keepReveal)memRevealed=true;
+ if(idx>=queue.length){finished=true;$('qbar').style.display='none';
+  const know=queue.filter(q=>mem[q.id]==='know').length,
+        dont=queue.filter(q=>mem[q.id]==='dont').length,
+        un=queue.length-know-dont,
+        pct=queue.length?Math.round(know/queue.length*100):0;
+  chenSay(dont?'背完啦宝宝，不会的都记好了，点「只背不会的」再啃一遍🥰':'全会啦宝宝，这科拿下🥰');
+  box.innerHTML=`<div class="big">${pct} 分</div><p class="center muted">背诵完成 · 会了 ${know} 题 · 不会 ${dont} 题 · 未标记 ${un} 题<br>不会的已加入错题本</p>
+  <div class="grid"><button onclick="start('memDont',false,true)">只背不会的</button>
+  <button class="gray" onclick="start('mem',false,true)">再背一遍</button></div>
+  <div class="grid"><button class="line" id="backHomeBtn">回首页</button><span></span></div>`;
+  $('backHomeBtn').onclick=()=>go('home');
+  deleteProgress(queueSubject,mode);flushSmall();window.scrollTo(0,0);return}
+ $('qbar').style.display='block';answered=true;
+ const q=queue[idx],mark=mem[q.id],
+  know=queue.filter(x=>mem[x.id]==='know').length,
+  dont=queue.filter(x=>mem[x.id]==='dont').length;
+ const tag=mark==='know'?'<span class="memtag know">✓ 已标记会了</span>'
+   :mark==='dont'?'<span class="memtag dont">✕ 已标记不会</span>'
+   :'<span class="memtag">未标记</span>';
+ const opts=Object.entries(q.options||{}).map(([k,v])=>
+  `<div class="mopt${memRevealed&&k===q.answer?' right':''}"><span class="k">${k}</span><span>${esc(v)}</span></div>`).join('');
+ const ansArea=memRevealed
+  ?(q.answer?`<div class="ansbox">✓ 答案：${q.answer}. ${esc(q.options[q.answer]||'')}${q.explain?`<div class="exp">解析：${esc(q.explain)}</div>`:''}</div>`
+    :`<div class="ansbox">这题题库里没标答案${q.explain?`<div class="exp">解析：${esc(q.explain)}</div>`:''}<div class="exp">点「问自带AI解析」让自带AI判断🥰</div></div>`)
+  :`<div class="cover">🙈 答案遮住啦<br>先在心里背一遍，想好了再翻卡</div>`;
+ box.innerHTML=`<div class="row muted"><span>第 ${idx+1} / ${queue.length} 张 · 会 ${know} · 不会 ${dont}</span><span>${esc(subjectOf(q))} · ${MODE_NAME[mode]}</span></div>
+ <div class="progress"><i style="width:${idx/queue.length*100}%"></i></div>
+ <div class="memcard">${tag}<div class="stem">${esc(q.stem)}</div>${opts}${ansArea}</div>
+ <button id="flipBtn" class="${memRevealed?'gray':''}">${memRevealed?'遮住答案':'翻卡看答案'}</button>
+ <div class="markrow"><button class="dontbtn" id="memDontBtn">✕ 不会</button>
+ <button class="knowbtn" id="memKnowBtn">✓ 会了</button></div>
+ <div class="previewrow"><button id="previewBtn" class="line">☰ 题目列表预览</button></div>
+ <div class="askrow"><button id="askXiaoAiBtn">问自带AI解析</button><button id="askDoubaoBtn">问豆包</button><button id="askDeepSeekBtn">问DeepSeek</button></div>
+ <div style="height:74px"></div>`;
+ bindAsk(q);
+ $('flipBtn').onclick=()=>{memRevealed=!memRevealed;
+  if(memRevealed)chenSay('答案在这宝宝，照着背🥰');
+  showMem(true)};
+ const markIt=v=>{mem[q.id]=v;
+  if(v==='know'){wrongSet.delete(q.id);chenSay('会啦宝宝，下一张🥰')}
+  else{wrongSet.add(q.id);chenSay('记下不会啦宝宝，已进错题本，之后专背它🥺')}
+  saveSmall();idx++;show()};
+ $('memKnowBtn').onclick=()=>markIt('know');
+ $('memDontBtn').onclick=()=>markIt('dont');
+ $('prevBtn').disabled=idx===0;
+ $('nextBtn').textContent=idx===queue.length-1?'看背诵结果':'下一张 →';
+ saveSmall();if(!keepReveal)window.scrollTo(0,0)}
+function show(){if(mode==='mem'||mode==='memDont')return showMem();const box=$('quiz');box.style.display='block';$('quizEmpty').style.display='none';
+ $('qbar').style.display=finished?'none':'block';
+ if(idx>=queue.length){finished=true;$('qbar').style.display='none';
+  const total=queue.filter(q=>q.answer).length,pct=total?Math.round(score/total*100):0;
+  chenSay(pct>=80?'宝宝太厉害啦，这个分数小馒头骄傲🥰':pct>=60?'不错宝宝，错题再刷一遍就稳啦💪':'没事宝宝，错题本陪你一题题啃🥺');
+  box.innerHTML=`<div class="big">${pct} 分</div><p class="center muted">答对 ${score} / ${total} 题（百分制）<br>错题本现有 ${wrongSet.size} 题</p>
+  <div class="grid"><button onclick="start('wrong',false,true)">刷错题</button>
+  <button class="gray" onclick="start('${mode}',false,true)">再来一遍</button></div>
+  <div class="grid"><button class="line" id="backHomeBtn">回首页</button><span></span></div>`;
+  $('backHomeBtn').onclick=()=>go('home');
+  deleteProgress(queueSubject,mode);flushSmall();window.scrollTo(0,0);return}
+ const q=queue[idx],prev=picked[q.id];answered=!!prev;
+ box.innerHTML=`<div class="row muted"><span>第 ${idx+1} / ${queue.length} 题 · 已对 ${score}</span><span>${esc(subjectOf(q))} · ${MODE_NAME[mode]}</span></div>
+ <div class="progress"><i style="width:${idx/queue.length*100}%"></i></div>
+ <div class="stem">${esc(q.stem)}</div><div id="opts">`+
+ Object.entries(q.options).map(([k,v])=>{let cls='opt';
+  if(prev){if(k===q.answer)cls+=' right';else if(k===prev)cls+=' wrong'}
+  return `<button class="${cls}" data-k="${k}"><span class="k">${k}</span><span>${esc(v)}</span></button>`}).join('')+
+ `</div><div id="fb">${prev?feedbackHtml(q,prev):''}</div>
+ <div class="previewrow"><button id="previewBtn" class="line">☰ 题目列表预览</button></div>
+ <div class="askrow"><button id="askXiaoAiBtn">问自带AI解析</button><button id="askDoubaoBtn">问豆包</button><button id="askDeepSeekBtn">问DeepSeek</button></div>
+ <div style="height:74px"></div>`;
+ bindAsk(q);
+ $('prevBtn').disabled=idx===0;
+ $('nextBtn').textContent=idx===queue.length-1?'交卷看成绩':'下一题 →';
+ saveSmall();window.scrollTo(0,0)}
+/* 性能：答题只改当前选项样式+反馈区，不整页重绘、不滚动 */
+$('quiz').addEventListener('click',e=>{
+ const el=e.target.closest('.opt');if(!el||answered)return;
+ answered=true;const q=queue[idx],k=el.dataset.k;picked[q.id]=k;doneTotal++;
+ if(q.answer){
+  if(k===q.answer){score++;wrongSet.delete(q.id);chenSay(CHEN_OK[Math.random()*CHEN_OK.length|0]);
+}
+  else{wrongSet.add(q.id);chenSay(CHEN_BAD[Math.random()*CHEN_BAD.length|0]);
+}}
+ document.querySelectorAll('#opts .opt').forEach(o=>{
+  if(o.dataset.k===q.answer)o.classList.add('right');
+  else if(o.dataset.k===k)o.classList.add('wrong')});
+ $('fb').innerHTML=feedbackHtml(q,k);
+ saveSmall()});
+$('nextBtn').onclick=()=>{idx++;show()};
+$('prevBtn').onclick=()=>{if(idx>0){idx--;show()}};
+$('quitBtn').onclick=()=>{flushSmall();go('home')};
+let touchX=null,touchY=null;
+document.addEventListener('touchstart',e=>{
+ if(!$('page-quiz').classList.contains('on')){touchX=null;return}
+ touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(touchX===null||!queue.length||finished)return;
+ const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=null;
+ if(Math.abs(dx)<80||Math.abs(dx)<Math.abs(dy)*1.6)return;
+ if(dx<0&&idx<queue.length){idx++;show()}else if(dx>0&&idx>0){idx--;show()}},{passive:true});
+function shareQuestions(scope){
+ return (scope==='subject'?filteredBank():bank).map(q=>({stem:q.stem,options:q.options||{},answer:q.answer||'',explain:q.explain||'',subject:subjectOf(q)}))}
+function shareLabel(scope){return scope==='subject'&&selectedSubject!=='全部'?selectedSubject:'全部科目'}
+function shareBankFile(scope){
+ const qs=shareQuestions(scope);
+ if(!qs.length){alert(scope==='subject'?'「'+selectedSubject+'」还没有题，先导入再分享':'还没有题库，先导入再分享');return}
+ const label=shareLabel(scope);
+ const subjects=[...new Set(qs.map(q=>q.subject))];
+ const data=JSON.stringify({app:'刷',type:'shua-question-bank',version:1,exportedAt:new Date().toISOString(),subject:label,subjects,count:qs.length,questions:qs},null,2);
+ const safe=label.replace(/[\\/:*?"<>|]/g,'_').slice(0,40)||'题库';
+ const filename='刷题库分享-'+safe+'-'+qs.length+'题.shua.json';
+ if(window.Android&&Android.shareBank){Android.shareBank(data,filename);return}
+ const file=new File([data],filename,{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'分享题库',text:'这是「刷」题库分享文件，装好「刷」后在导入页选择这个文件即可。'}).catch(()=>{});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+/* ===== 分享 / 链接导入窗口 ===== */
+let shareScope='all',shareTab='share',lastShareLink='';
+function shareMsg(t){$('shareMsg').textContent=t||''}
+function refreshShareWindow(){
+ $('tabShare').classList.toggle('on',shareTab==='share');
+ $('tabImport').classList.toggle('on',shareTab==='import');
+ $('sharePane').style.display=shareTab==='share'?'block':'none';
+ $('importPane').style.display=shareTab==='import'?'block':'none';
+ $('scopeAll').classList.toggle('on',shareScope==='all');
+ $('scopeSubject').classList.toggle('on',shareScope==='subject');
+ const qs=shareQuestions(shareScope);
+ $('shareInfo').textContent=qs.length?`将分享「${shareLabel(shareScope)}」共 ${qs.length} 题（只含题目、选项、答案、解析、科目）`:'还没有题，先导入题库再分享。'}
+function openShareWindow(tab,scope){shareTab=tab||'share';if(scope)shareScope=scope;
+ shareMsg('');refreshShareWindow();$('shareOverlay').classList.add('on')}
+function closeShareWindow(){$('shareOverlay').classList.remove('on')}
+$('shareAllBtn').onclick=()=>openShareWindow('share','all');
+$('shareSubjectBtn').onclick=()=>openShareWindow('share','subject');
+$('openShareImportBtn').onclick=()=>openShareWindow('import');
+$('shareClose').onclick=closeShareWindow;
+$('shareOverlay').addEventListener('click',e=>{if(e.target.id==='shareOverlay')closeShareWindow()});
+$('tabShare').onclick=()=>{shareTab='share';refreshShareWindow()};
+$('tabImport').onclick=()=>{shareTab='import';refreshShareWindow()};
+$('scopeAll').onclick=()=>{shareScope='all';lastShareLink='';$('shareLinkText').value='';refreshShareWindow()};
+$('scopeSubject').onclick=()=>{shareScope='subject';lastShareLink='';$('shareLinkText').value='';refreshShareWindow()};
+$('shareFileBtn').onclick=()=>shareBankFile(shareScope);
+function bytesToB64url(bytes){let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+ return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64urlToBytes(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';
+ const bin=atob(t),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes}
+async function gzipBytes(bytes){const cs=new CompressionStream('gzip');
+ return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer())}
+async function makeShareLink(scope){
+ const qs=shareQuestions(scope);
+ if(!qs.length)throw new Error('还没有题，先导入再分享');
+ const payload=JSON.stringify({app:'刷',type:'shua-question-bank',version:1,subject:shareLabel(scope),count:qs.length,questions:qs});
+ const raw=new TextEncoder().encode(payload);
+ let code;
+ try{code='g'+bytesToB64url(await gzipBytes(raw))}catch(e){code='p'+bytesToB64url(raw)}
+ return 'shua://import#d='+code}
+$('shareLinkBtn').onclick=async()=>{try{shareMsg('生成链接中…');
+ lastShareLink=await makeShareLink(shareScope);
+ $('shareLinkText').value=lastShareLink;
+ const n=lastShareLink.length;
+ shareMsg(n>2000?`链接已生成，共 ${n} 字。题多链接长，微信/QQ可能截断，建议改用「分享文件」，或只分享一个小科目。`
+  :`链接已生成，共 ${n} 字。复制或发给朋友，朋友点链接就能直接导入🥰`);
+ }catch(e){shareMsg('❌ '+e.message)}};
+async function ensureShareLink(){if(!lastShareLink)$('shareLinkBtn').click();
+ if(!lastShareLink)lastShareLink=await makeShareLink(shareScope);return lastShareLink}
+$('copyLinkBtn').onclick=async()=>{try{const link=await ensureShareLink();
+ if(window.Android&&Android.copyText)Android.copyText(link);
+ else if(navigator.clipboard)await navigator.clipboard.writeText(link);
+ else{$('shareLinkText').select();document.execCommand('copy')}
+ shareMsg('链接已复制，发给朋友吧🥰')}catch(e){shareMsg('❌ '+e.message)}};
+$('sendLinkBtn').onclick=async()=>{try{const link=await ensureShareLink();
+ const qs=shareQuestions(shareScope);
+ const text=`分享题库「${shareLabel(shareScope)}」${qs.length}题。装好「刷」后点链接直接导入，或复制链接到「刷」的链接导入里粘贴：\n${link}`;
+ if(window.Android&&Android.shareText){Android.shareText(text,'分享题库链接');return}
+ if(navigator.share){await navigator.share({title:'分享题库链接',text});return}
+ if(navigator.clipboard)await navigator.clipboard.writeText(text);
+ shareMsg('分享文字已复制，发给朋友吧🥰')}catch(e){if(e&&e.name!=='AbortError')shareMsg('❌ '+e.message)}};
+function importQuestionsDedup(qs,label){
+ const seen=new Set(bank.map(q=>subjectOf(q)+'\n'+String(q.stem||'').trim()));
+ const fresh=[];let skipped=0;
+ for(const q of qs){cleanQuestion(q);if(!q.subject)q.subject='未分类';
+  const key=String(q.subject).trim()+'\n'+String(q.stem||'').trim();
+  if(seen.has(key)){skipped++;continue}seen.add(key);fresh.push(q)}
+ if(!fresh.length){msg('✅ '+label+'：这些题题库里已经有了，跳过 '+skipped+' 题，没有重复导入。');return 0}
+ setBank(fresh,label,true);
+ if(skipped)msg($('msg').textContent+'（另有 '+skipped+' 题已存在，自动跳过）');
+ return fresh.length}
+async function decodeSharePayload(code){
+ if(!code)throw new Error('链接里没有题库数据');
+ const kind=code[0],bytes=b64urlToBytes(code.slice(1));
+ const raw=kind==='g'?await inflate(bytes,'gzip'):bytes;
+ const data=JSON.parse(new TextDecoder('utf-8').decode(raw));
+ const qs=Array.isArray(data)?data:(data.questions||data.bank||[]);
+ if(!qs.length)throw new Error('链接里没有题目');
+ return qs}
+async function importShareLinkText(text){
+ const t=String(text||'').trim();
+ if(!t)throw new Error('先粘贴分享链接');
+ const shua=t.match(/shua:\/\/import[^\s"'<>]*/i);
+ if(shua){const m=shua[0].match(/[#?&]d=([A-Za-z0-9\-_]+)/);
+  if(!m)throw new Error('这个分享链接不完整，可能被截断了，请让朋友重新发或改用分享文件');
+  const qs=await decodeSharePayload(m[1]);
+  closeShareWindow();go('import');importQuestionsDedup(qs,'分享链接');return}
+ const https=t.match(/https?:\/\/[^\s"'<>]+/i);
+ if(https){const url=https[0];
+  go('import');msg('正在下载链接里的题库…');
+  if(window.Android&&Android.fetchUrl){Android.fetchUrl(url);return}
+  const r=await fetch(url);if(!r.ok)throw new Error('链接下载失败（'+r.status+'）');
+  const buf=new Uint8Array(await r.arrayBuffer());
+  let name=decodeURIComponent((url.split('/').pop()||'').split('?')[0])||'链接题库.json';
+  await handleFetchedBytes(name,buf);return}
+ if(/^[gp][A-Za-z0-9\-_]{20,}$/.test(t)){const qs=await decodeSharePayload(t);
+  closeShareWindow();go('import');importQuestionsDedup(qs,'分享链接');return}
+ throw new Error('没认出这个链接，请粘贴 shua:// 分享链接或题库文件的 https:// 链接')}
+async function handleFetchedBytes(name,buf){
+ if(/\.(json|txt|md|csv)$/i.test(name)||!/\.[a-z0-9]+$/i.test(name)){
+  try{const data=JSON.parse(decodeTextBytes(buf));
+   const qs=Array.isArray(data)?data:(data.questions||data.bank||[]);
+   if(qs.length){importQuestionsDedup(qs,'链接题库');return}}catch(e){}}
+ let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));
+ await window.importSharedFile(/\.[a-z0-9]+$/i.test(name)?name:name+'.txt',btoa(bin))}
+window.onFetchResult=async(ok,name,b64)=>{try{
+ if(!ok)throw new Error(name||'链接下载失败');
+ const bin=atob(b64),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ closeShareWindow();await handleFetchedBytes(name,bytes);
+ }catch(e){go('import');msg('❌ '+e.message)}};
+window.importShareLink=async link=>{try{await importShareLinkText(link)}
+ catch(e){go('import');msg('❌ '+e.message)}};
+$('pasteLinkBtn').onclick=async()=>{try{
+ let t='';
+ if(window.Android&&Android.pasteText)t=Android.pasteText()||'';
+ else if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText();
+ if(!t){shareMsg('剪贴板里没有文字，先复制朋友发的链接');return}
+ $('importLinkText').value=t;shareMsg('已粘贴，点「导入链接」就行🥰');
+ }catch(e){shareMsg('读不到剪贴板，长按输入框手动粘贴也行')}};
+$('doImportLinkBtn').onclick=async()=>{try{shareMsg('导入中…');
+ await importShareLinkText($('importLinkText').value);
+ }catch(e){shareMsg('❌ '+e.message)}};
+$('exportBtn').onclick=async()=>{
+ const data=JSON.stringify({bank,wrong:[...wrongSet],mem,subjects:subjectStats().map(o=>o.name)},null,2);
+ if(window.Android&&Android.saveBackup){Android.saveBackup(data);return}
+ const file=new File([data],'刷题库备份.json',{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],title:'刷题库备份'});return}catch(e){}}
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ a.download='刷题库备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+$('clearWrongBtn').onclick=()=>{if(confirm('清空错题本？')){wrongSet=new Set();saveSmall();stats()}};
+$('clearBtn').onclick=()=>{if(confirm('清空题库、错题本和进度？')){
+ bank=[];wrongSet=new Set();mem={};progresses={};bankById=new Map();queue=[];finished=false;selectedSubject='全部';
+ try{localStorage.setItem('quiz_subject',JSON.stringify('全部'))}catch(e){}
+ saveBank();flushSmall();
+ $('quiz').style.display='none';$('quizEmpty').style.display='block';$('qbar').style.display='none';
+ stats();go('home');chenSay('清空啦宝宝，重新导入题库我们再一起刷。')}};
+try{const _ai=deviceAi(),_h=$('aiHint');if(_h&&_ai.brand)_h.textContent='已识别你的手机：'+_ai.brand+' · 自带AI是'+_ai.name+'。点「问自带AI解析」会直达'+_ai.name+'，并自动换成适合它的问法，最终都要完整专业解析（专业解析+大白话+考点易错+口诀，逐选项分析）。自带AI不行就点旁边「问豆包」或「问DeepSeek」备选。题目已自动带过去；如果没自动填上，题目已复制好，在AI输入框长按粘贴发送就行。'}catch(e){}
+stats();
+}
+</script></body></html>
