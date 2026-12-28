@@ -54,6 +54,14 @@ details p{margin:6px 0 0;line-height:1.7}
 .opt.right .k{border-color:#22a35a;color:#0a7a3d;background:#fff}
 .opt.wrong{background:#fdecec;color:#c62828;border-color:#e05252}
 .opt.wrong .k{border-color:#e05252;color:#c62828;background:#fff}
+.markans{border:1.5px dashed #e05252;border-radius:12px;padding:13px 14px;margin:14px 0;background:#fff7f7;line-height:1.6}
+.markans b{color:#c62828}
+.markans .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.markans .rowbtns button{flex:1;min-width:52px;min-height:50px;font-size:17px;background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.markans .rowbtns button.cur{background:#22a35a;border-color:#22a35a;color:#fff}
+.markans .judgerow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.markans .aijudge{flex:1;min-width:96px;min-height:50px;border-radius:999px;padding:10px 8px}
+.markans .aijudge.alt{background:#fff;color:#111;border:1px solid #dcdcd8;box-shadow:0 5px 16px rgba(0,0,0,.05)}
 .fb{border-left:3px solid var(--ink);padding:10px 14px;margin:14px 0;line-height:1.65;background:var(--gray);font-size:14.5px;white-space:pre-wrap}
 .askrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
 .askrow button{min-height:54px;padding:12px 14px;font-size:14.5px;border-radius:999px;white-space:nowrap}
@@ -138,6 +146,68 @@ button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
 #renameBox{border:1.5px solid var(--ink);border-radius:14px;padding:16px 14px;margin:16px 0 4px}
 #renameBox h2{margin-top:0}
 .renamerow{margin:12px 0}.renamerow label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px;word-break:break-all}
+
+/* v4.8 极简黑白高级感 */
+:root{--bg:#f6f6f4;--ink:#0a0a0a;--muted:#9a9a97;--line:#e9e9e6;--gray:#efefec}
+body{background:var(--bg);letter-spacing:.01em}
+.wrap{padding-left:18px;padding-right:18px}
+header{border-bottom:0;padding-top:calc(22px + env(safe-area-inset-top))}
+h1{background:#0a0a0a;color:#fff;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.tagline{font-size:11px;letter-spacing:.14em}
+.chen,.stats{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 10px 30px rgba(0,0,0,.04)}
+.stats{padding:18px 6px}
+.avatar{border:0;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+h2{letter-spacing:.28em;font-size:12px;color:#555;margin-top:30px}
+button{border-radius:16px;min-height:54px;font-weight:650;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .12s,opacity .12s}
+button:active{transform:scale(.975);opacity:.9}
+button.gray{background:#ececea;color:#111;box-shadow:none}
+button.line{background:#fff;color:#111;border:1px solid #dcdcd8;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.list{border:0;display:grid;gap:10px;margin-top:12px}
+.list button{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(0,0,0,.035)}
+.list .arr{background:#0a0a0a;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 30px}
+#continueBtn{border-radius:18px;min-height:60px;margin-top:14px}
+.chip{border:1px solid var(--line);box-shadow:none;min-height:44px;padding:10px 16px}
+.chip.on{box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.filebtn{background:#fff;border:1.5px dashed #c9c9c4;border-radius:20px;min-height:72px}
+textarea,input[type=text],input[type=password],input[type=url]{border:1px solid var(--line);border-radius:16px;background:#fff}
+.progress{height:4px;border-radius:99px;background:#e5e5e1;overflow:hidden;margin:14px 0 6px}
+.progress i{border-radius:99px}
+.row.muted{font-size:12.5px;align-items:center}
+.qmeta{flex:1;text-align:right;margin:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.previewmini{flex:0 0 auto;min-height:34px!important;padding:6px 13px!important;border-radius:999px!important;background:#fff!important;color:#111!important;border:1px solid #dcdcd8!important;font-size:12.5px!important;font-weight:650;box-shadow:0 4px 12px rgba(0,0,0,.05)!important}
+.stem{font-size:calc(var(--fs) + 3.5px);line-height:1.6;font-weight:720;margin:20px 2px 18px;letter-spacing:.01em}
+.opt,.mopt{border:1px solid var(--line);border-radius:18px;padding:17px 16px;margin:11px 0;box-shadow:0 6px 18px rgba(0,0,0,.035);align-items:center;font-weight:560}
+.opt .k,.mopt .k{width:32px;height:32px;flex-basis:32px;border:0;background:#f0f0ed;color:#666}
+.opt.right,.mopt.right{box-shadow:0 6px 18px rgba(34,163,90,.12)}
+.opt.wrong{box-shadow:0 6px 18px rgba(224,82,82,.12)}
+.fb{border:0;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.04);padding:14px 16px}
+.askrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 6px}
+.askrow button{min-height:56px;border-radius:999px;font-size:15px;padding:12px 10px}
+.askrow #askXiaoAiBtn{grid-column:1/-1;min-height:58px;font-size:16px;max-width:none}
+.askrow #askDoubaoBtn,.askrow #askDeepSeekBtn{background:#fff;color:#111;border:1px solid #dcdcd8;box-shadow:0 5px 16px rgba(0,0,0,.05);max-width:none;min-width:0}
+.previewrow{display:none}
+.qbar{background:rgba(246,246,244,.92);border-top:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.qbar .in{padding:10px 18px 12px;grid-template-columns:.75fr 1fr 1.5fr;gap:10px}
+.qbar button{min-height:56px;border-radius:999px;font-size:15.5px}
+#quitBtn,#prevBtn{background:#fff;color:#111;border:1px solid #dcdcd8;box-shadow:0 5px 16px rgba(0,0,0,.05)}
+#prevBtn:disabled{opacity:.35}
+#nextBtn{font-size:16px}
+nav{background:rgba(255,255,255,.94);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -8px 24px rgba(0,0,0,.05)}
+nav button{box-shadow:none;border-radius:0}
+.memcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 16px 10px;box-shadow:0 10px 30px rgba(0,0,0,.04)}
+.markrow button,#flipBtn{border-radius:999px;min-height:56px}
+button.knowbtn,button.dontbtn{background:#fff;box-shadow:0 5px 16px rgba(0,0,0,.05)}
+.sheet{border-radius:26px 26px 0 0}
+#renameBox{background:#fff;border:1px solid var(--line);border-radius:20px}
+.qtype{display:inline-flex;align-items:center;gap:5px;background:#0a0a0a;color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:750;letter-spacing:.08em;vertical-align:middle}
+.qtype.multi{background:#fff;color:#0a0a0a;border:1.5px solid #0a0a0a}
+.qtype.judge{background:#efefec;color:#111;border:1px solid #dcdcd8}
+.qtypebar{display:flex;align-items:center;gap:9px;margin:16px 2px -6px}
+.qtypebar .tip{color:var(--muted);font-size:12.5px}
+.opt.sel{border-color:#0a0a0a;box-shadow:0 8px 20px rgba(0,0,0,.10)}
+.opt.sel .k{background:#0a0a0a;color:#fff}
+.confirmrow{margin:14px 0 4px}.confirmrow button{width:100%;border-radius:999px;min-height:56px;font-size:16px}
+.qrow .qtype{flex:0 0 auto;padding:2px 8px;font-size:11px;margin-top:2px}
 </style></head><body><div class="wrap">
 <header><h1>刷</h1><div class="tagline">刷题 · 问自带AI解析</div></header>
 
@@ -171,7 +241,7 @@ button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
 
 <section class="page" id="page-import">
  <h2>导入题库</h2>
- <p class="hint">支持 doc/docx、xls/xlsx、ppt/pptx、PDF、TXT、MD、CSV、RTF、HTML、ODT/ODS/ODP、EPUB、ZIP 等，可多选。所有科目的题都导进来，刷的时候在首页选科目。</p>
+ <p class="hint">支持 doc/docx、xls/xlsx、ppt/pptx、PDF、TXT、MD、CSV、RTF、HTML、ODT/ODS/ODP、EPUB、ZIP 等，可多选。文档里加粗的选项会自动识别为正确答案。所有科目的题都导进来，刷的时候在首页选科目。</p>
  <input type="text" id="subjectInput" placeholder="科目名（可不填：不填就按文件名分科）">
  <div class="chips" id="importChips" style="margin-top:10px"></div>
  <p class="hint">填了科目名：本次选的文件都归这一科。不填：每个文件按文件名自动分科。选完文件后还会弹出确认框，可以在导入前把科目名改好（文件名是乱码/编号时在这里改）。</p>
@@ -189,7 +259,7 @@ button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
  <textarea id="paste" placeholder="也可以把题目文字粘贴到这里"></textarea>
  <div class="grid"><button id="pasteBtn">解析粘贴文字</button><button class="gray" id="sampleBtn">载入示例题</button></div>
  <div id="msg" class="muted"></div>
- <details><summary>题库格式说明</summary><p>编号题干、A-D 选项、每题后写「答案：A」，可加「解析：…」；答案集中在文末也可以。导入时自动识别题干，难度、知识点编号、章节、来源等非题干信息会自动删掉，已导入的旧题也会自动清理。扫描版 PDF 需先 OCR；老 .doc/.xls/.ppt 也能直接导入。</p></details>
+ <details><summary>题库格式说明</summary><p>编号题干、A-D 选项、每题后写「答案：A」，可加「解析：…」；答案集中在文末/题后答案表（如 1.A 2.B、1-5 ABCDE、题号/答案两行表）也可以，题干括号里写答案（如（A））、选项后打√也能识别；判断题写（A）。…/（B）。…会自动显示 A.正确 B.错误。文档里真没答案的题，刷到时选自带AI、豆包或DeepSeek判答案，AI报出字母后回来点字母即可保存为正确答案。导入时自动识别题干，难度、知识点编号、章节、来源等非题干信息会自动删掉，已导入的旧题也会自动清理。扫描版 PDF 需先 OCR；老 .doc/.xls/.ppt 也能直接导入。</p></details>
 </section>
 
 <section class="page" id="page-mine">
@@ -207,7 +277,7 @@ button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
  <h2>科目管理</h2>
  <div id="subjectManage"></div>
  <p class="hint">分享只导出题目、选项、答案、解析和科目，不带你的错题、背诵标记和进度。朋友装好「刷」后：点分享链接可直接打开导入，或在窗口里粘贴链接导入；题多时链接会很长、微信/QQ可能截断，那就用分享文件最稳。</p>
- <p class="hint" style="margin-top:22px">刷 v4.4 · 题库、错题和背诵标记只存在本机；不会的点「问自带AI解析」。</p>
+ <p class="hint" style="margin-top:22px">刷 v4.9 · 题库、错题和背诵标记只存在本机；不会的点「问自带AI解析」。</p>
 </section>
 </div>
 
@@ -285,24 +355,37 @@ async function extractDocx(buf){
  const wanted=entries.filter(e=>/^word\/(document|header\d*|footer\d*)\.xml$/.test(e.name))
   .sort((a,c)=>(c.name.endsWith('document.xml')?1:0)-(a.name.endsWith('document.xml')?1:0));
  if(!wanted.length)throw new Error('docx 里没找到正文');
- const lines=[];
- for(const e of wanted){const ln=dv.getUint16(e.lho+26,true),le=dv.getUint16(e.lho+28,true),
+ const readEntry=async e=>{const ln=dv.getUint16(e.lho+26,true),le=dv.getUint16(e.lho+28,true),
   start=e.lho+30+ln+le,comp=b.subarray(start,start+e.csize);
   const raw=e.method===8?await inflate(comp,'deflate-raw'):comp;
-  const xml=new TextDecoder('utf-8').decode(raw);
-  if(typeof DOMParser!=='undefined'){
-   const doc=new DOMParser().parseFromString(xml,'text/xml');
-   for(const p of doc.getElementsByTagName('w:p')){let t='';
-    for(const node of p.getElementsByTagName('*')){
-     if(node.tagName==='w:t')t+=node.textContent;
-     else if(node.tagName==='w:tab')t+=' ';else if(node.tagName==='w:br')t+='\n'}
-    t=t.trim();if(t)lines.push(t)}
-  }else{
-   for(const pm of xml.matchAll(/<w:p[\s>][\s\S]*?<\/w:p>/g)){let t='';
-    for(const tm of pm[0].matchAll(/<w:t[^>]*>([\s\S]*?)<\/w:t>|<w:tab\/>|<w:br\/>/g))
-     t+=tm[1]!==undefined?tm[1].replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'):' ';
-    t=t.trim();if(t)lines.push(t)}
-  }}
+  return new TextDecoder('utf-8').decode(raw)};
+ const isBoldPr=pr=>{if(!pr)return false;
+  for(const m of pr.matchAll(/<w:(?:b|bCs)(?:\s[^>]*)?\/>/g)){
+   const v=(m[0].match(/w:val="([^"]+)"/)||[])[1];
+   if(!v||!/^(?:false|0|off|no)$/i.test(v))return true}
+  return false};
+ const styleBold={};
+ const stylesEntry=entries.find(e=>e.name==='word/styles.xml');
+ if(stylesEntry){try{const sx=await readEntry(stylesEntry);
+  for(const m of sx.matchAll(/<w:style\s[^>]*w:styleId="([^"]+)"[^>]*>([\s\S]*?)<\/w:style>/g)){
+   const rpr=(m[2].match(/<w:rPr>[\s\S]*?<\/w:rPr>/)||[])[0];
+   if(isBoldPr(rpr))styleBold[m[1]]=true}}catch(e){}}
+ const lines=[];
+ for(const e of wanted){const xml=await readEntry(e);
+  for(const pm of xml.matchAll(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>/g)){let t='';
+   const runs=[...pm[0].matchAll(/<w:r(?:\s[^>]*)?>[\s\S]*?<\/w:r>/g)];
+   if(runs.length){for(const rm of runs){const r=rm[0];
+     const rpr=(r.match(/<w:rPr>[\s\S]*?<\/w:rPr>/)||[])[0]||'';
+     const rStyle=(rpr.match(/<w:rStyle\s[^>]*w:val="([^"]+)"/)||[])[1];
+     let rt='';
+     for(const tm of r.matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|<w:tab\/>|<w:(?:br|cr)(?:\s[^>]*)?\/>/g))
+      rt+=tm[1]!==undefined?xmlUnesc(tm[1]):' ';
+     if(rt&&(isBoldPr(rpr)||(rStyle&&styleBold[rStyle]))&&rt.trim())t+='\x01'+rt+'\x02';
+     else t+=rt}}
+   else{for(const tm of pm[0].matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|<w:tab\/>|<w:br\/>/g))
+     t+=tm[1]!==undefined?xmlUnesc(tm[1]):' '}
+   t=t.trim();if(t)lines.push(t)}
+  }
  return lines.join('\n')}
 function latin1(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return s}
 function pdfUnescape(s){const out=[];let i=0;
@@ -344,7 +427,9 @@ async function extractPdf(buf){
  for(const m of all.matchAll(/(\d+)\s+\d+\s+obj\b([\s\S]*?)endobj/g)){
   objText[m[1]]=m[2];
   const sm=m[2].match(/stream\r?\n([\s\S]*?)\r?\nendstream/);
-  if(sm){const start=m.index+m[0].indexOf(sm[1]);
+  if(sm){const dict=m[2].slice(0,m[2].indexOf(sm[1]));
+   if(/\/FontFile|\/Type1C|\/Subtype\s*\/Image|\/DCTDecode|\/JBIG2Decode|\/CCITTFaxDecode/.test(dict))continue;
+   const start=m.index+m[0].indexOf(sm[1]);
    const raw=b.subarray(start,start+sm[1].length);let dec;
    try{dec=await inflate(raw,'deflate')}catch(_){
     try{dec=await inflate(raw,'deflate-raw')}catch(__){dec=raw}}
@@ -361,11 +446,20 @@ async function extractPdf(buf){
  const cmapByObj={};
  for(const[num,st]of Object.entries(objStreams)){const s=latin1(st);
   if(s.includes('begincmap'))cmapByObj[num]=parseCmap(s)}
- const fontCmaps={};
+ const fontCmaps={},fontBold={};
  for(const m of all.matchAll(/\/(F\w+)\s+(\d+)\s+\d+\s+R/g)){
   const fontObj=objText[m[2]]||'';
   const tu=fontObj.match(/\/ToUnicode\s+(\d+)\s+\d+\s+R/);
-  if(tu&&cmapByObj[tu[1]])fontCmaps[m[1]]=cmapByObj[tu[1]]}
+  if(tu&&cmapByObj[tu[1]])fontCmaps[m[1]]=cmapByObj[tu[1]];
+  let names=fontObj;
+  const desc=fontObj.match(/\/DescendantFonts\s*\[\s*(\d+)\s+\d+\s+R/);
+  if(desc)names+=' '+(objText[desc[1]]||'');
+  const fd=(names.match(/\/FontDescriptor\s+(\d+)\s+\d+\s+R/)||[])[1];
+  const fdObj=fd?(objText[fd]||''):'';
+  const baseNames=[...names.matchAll(/\/BaseFont\s*\/([^\s\/>\[\]]+)/g)].map(x=>x[1]).join(' ')
+   +' '+([...fdObj.matchAll(/\/FontName\s*\/([^\s\/>\[\]]+)/g)].map(x=>x[1]).join(' '));
+  const flags=+((fdObj.match(/\/Flags\s+(\d+)/)||[])[1]||0);
+  if(/bold|black|heavy|semibold|demibold|extrabold|ultra/i.test(baseNames)||(flags&262144))fontBold[m[1]]=true}
  let merged=null;
  const cmapVals=Object.values(cmapByObj);
  if(cmapVals.length===1)merged=cmapVals[0];
@@ -375,16 +469,21 @@ async function extractPdf(buf){
  const out=[];
  for(const st of streams){const s=latin1(st);
   if(!s.includes('Tj')&&!s.includes('TJ'))continue;
-  const tokens=s.match(/\/(F\w+)\s+[\d.]+\s+Tf|\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]+>|\bTj\b|\bTJ\b|\bTd\b|\bTD\b|T\*|\[|\]|-?\d+\.?\d*/g)||[];
-  let buf='',pending=[],curFont=null;const flush=()=>{if(buf.trim())out.push(buf.trim());buf=''};
+  const tokens=s.match(/\/(F\w+)\s+[\d.]+\s+Tf|\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]+>|\bTj\b|\bTJ\b|\bTd\b|\bTD\b|T\*|\bBT\b|\bTr\b|\[|\]|-?\d+\.?\d*/g)||[];
+  let buf='',pending=[],curFont=null,renderMode=0,lastNum=0;
+  const flush=()=>{if(buf.trim())out.push(buf.trim());buf=''};
   const cmapFor=()=>fontCmaps[curFont]||merged;
+  const seg=txt=>({t:txt,bold:!!fontBold[curFont]||renderMode===2});
   for(const t of tokens){
    const fm=t.match(/^\/(F\w+)\s/);
    if(fm)curFont=fm[1];
-   else if(t.startsWith('('))pending.push(decodePdfBytes(pdfUnescape(t.slice(1,-1)),cmapFor()));
+   else if(t==='BT'){renderMode=0;curFont=null}
+   else if(t==='Tr')renderMode=lastNum;
+   else if(/^-?\d+\.?\d*$/.test(t))lastNum=+t;
+   else if(t.startsWith('('))pending.push(seg(decodePdfBytes(pdfUnescape(t.slice(1,-1)),cmapFor())));
    else if(t.startsWith('<')&&t.length>2){let hex=t.slice(1,-1).replace(/\s/g,'');if(hex.length%2)hex+='0';
-    try{pending.push(decodePdfBytes(new Uint8Array(hex.match(/../g).map(h=>parseInt(h,16))),cmapFor()))}catch(_){}}
-   else if(t==='Tj'||t==='TJ'){buf+=pending.join('');pending=[]}
+    try{pending.push(seg(decodePdfBytes(new Uint8Array(hex.match(/../g).map(h=>parseInt(h,16))),cmapFor())))}catch(_){}}
+   else if(t==='Tj'||t==='TJ'){buf+=pending.map(x=>x.bold&&x.t.trim()?'\x01'+x.t+'\x02':x.t).join('');pending=[]}
    else if(t==='Td'||t==='TD'||t==='T*')flush()}
   flush()}
  const text=out.join('\n');
@@ -414,7 +513,19 @@ function tagTexts(xml,tag){const out=[];const re=new RegExp('<'+tag+'(?:\\s[^>]*
 for(const m of xml.matchAll(re))out.push(xmlUnesc(m[1].replace(/<[^>]+>/g,'')));return out}
 async function extractXlsx(buf){const z=await zipMap(buf);let shared=[];
 const ss=await zipEntryText(z,'xl/sharedStrings.xml');
-if(ss)for(const si of ss.matchAll(/<si>([\s\S]*?)<\/si>/g))shared.push(tagTexts(si[1],'t').join(''));
+if(ss)for(const si of ss.matchAll(/<si>([\s\S]*?)<\/si>/g)){
+const runs=[...si[1].matchAll(/<r>([\s\S]*?)<\/r>/g)];
+if(runs.length)shared.push(runs.map(r=>{const t=tagTexts(r[1],'t').join('');
+const rpr=(r[1].match(/<rPr>[\s\S]*?<\/rPr>/)||[])[0]||'';
+return t&&/<b(?:\s[^>]*)?\/>/.test(rpr)&&!/<b[^>]*val="(?:false|0)"/.test(rpr)?'\x01'+t+'\x02':t}).join(''));
+else shared.push(tagTexts(si[1],'t').join(''))}
+const fontBoldArr=[],xfFont=[];
+const stylesXml=await zipEntryText(z,'xl/styles.xml');
+if(stylesXml){const fontsSec=(stylesXml.match(/<fonts[^>]*>([\s\S]*?)<\/fonts>/)||[])[1]||'';
+for(const fm of fontsSec.matchAll(/<font>([\s\S]*?)<\/font>/g))
+fontBoldArr.push(/<b(?:\s[^>]*)?\/>/.test(fm[1])&&!/<b[^>]*val="(?:false|0)"/.test(fm[1]));
+const xfsSec=(stylesXml.match(/<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/)||[])[1]||'';
+for(const xm of xfsSec.matchAll(/<xf\s[^>]*>/g))xfFont.push(+((xm[0].match(/fontId="(\d+)"/)||[])[1]||0))}
 const sheets=[...z.map.keys()].filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n))
 .sort((a,b)=>(+a.match(/(\d+)/)[1])-(+b.match(/(\d+)/)[1]));
 if(!sheets.length)throw new Error('xlsx 里没找到工作表');
@@ -430,6 +541,9 @@ let val='';
 if(type==='s'){const v=(inner.match(/<v>([\s\S]*?)<\/v>/)||[])[1];val=shared[+v]??''}
 else if(type==='inlineStr')val=tagTexts(inner,'t').join('');
 else{const v=(inner.match(/<v>([\s\S]*?)<\/v>/)||[])[1];val=v!==undefined?xmlUnesc(v):tagTexts(inner,'t').join('')}
+const sIdx=(attrs.match(/s="(\d+)"/)||[])[1];
+if(sIdx!==undefined&&fontBoldArr[xfFont[+sIdx]]&&String(val).trim()&&!String(val).includes('\x01'))
+val='\x01'+String(val).trim()+'\x02';
 if(String(val).trim())cells.push([col,String(val).trim()])}
 if(cells.length)lines.push(cells.sort((a,b)=>a[0]-b[0]).map(c=>c[1]).join(' '))}}
 if(!lines.length)throw new Error('xlsx 里没提取到文字');
@@ -441,37 +555,60 @@ if(!slides.length)throw new Error('pptx 里没找到幻灯片');
 const lines=[];
 for(const sn of slides){const xml=await zipEntryText(z,sn);if(!xml)continue;
 for(const pm of xml.matchAll(/<a:p>([\s\S]*?)<\/a:p>/g)){
-const t=tagTexts(pm[1],'a:t').join('').trim();if(t)lines.push(t)}}
+const paraBold=/<a:defRPr[^>]*\sb="(?:1|true)"/.test(pm[1]);
+const runs=[...pm[1].matchAll(/<a:(?:r|fld)(?:\s[^>]*)?>([\s\S]*?)<\/a:(?:r|fld)>/g)];
+let t;
+if(runs.length)t=runs.map(r=>{const txt=tagTexts(r[1],'a:t').join('');
+const rpr=(r[1].match(/<a:rPr[^>]*>/)||[])[0]||'';
+const bold=paraBold||/\sb="(?:1|true)"/.test(rpr);
+return txt&&bold&&txt.trim()?'\x01'+txt+'\x02':txt}).join('');
+else t=tagTexts(pm[1],'a:t').join('');
+t=t.trim();if(t)lines.push(t)}}
 if(!lines.length)throw new Error('pptx 里没提取到文字');
 return lines.join('\n')}
 async function extractOdf(buf){const z=await zipMap(buf);
-const xml=await zipEntryText(z,'content.xml');if(!xml)throw new Error('OpenDocument 里没找到正文');
+let xml=await zipEntryText(z,'content.xml');if(!xml)throw new Error('OpenDocument 里没找到正文');
+const boldStyles=new Set();
+for(const m of xml.matchAll(/<style:style\s[^>]*style:name="([^"]+)"[^>]*>([\s\S]*?)<\/style:style>/g))
+if(/(?:fo:font-weight|style:font-weight-asian|style:font-weight-complex)="(?:bold|[6-9]00)"/.test(m[2]))boldStyles.add(m[1]);
+{const spanStack=[];
+xml=xml.replace(/<text:span\s[^>]*>|<\/text:span>/g,tag=>{
+if(tag.startsWith('</'))return spanStack.pop()? '\x02':'';
+const nm=(tag.match(/text:style-name="([^"]+)"/)||[])[1];
+const b=!!(nm&&boldStyles.has(nm));spanStack.push(b);return b?'\x01':''})}
 const lines=[];
 const rowRe=/<table:table-row[^>]*>([\s\S]*?)<\/table:table-row>/g;let hasRow=false;
 for(const rm of xml.matchAll(rowRe)){hasRow=true;const cells=[];
 for(const cm of rm[1].matchAll(/<table:table-cell[^>]*>([\s\S]*?)<\/table:table-cell>/g)){
-const ps=[...cm[1].matchAll(/<text:[ph][^>]*>([\s\S]*?)<\/text:[ph]>/g)]
-.map(m=>xmlUnesc(m[1].replace(/<text:s[^>]*\/>/g,' ').replace(/<[^>]+>/g,''))).join(' ').trim();
+const ps=[...cm[1].matchAll(/<text:([ph])([^>]*)>([\s\S]*?)<\/text:\1>/g)]
+.map(m=>{const t=xmlUnesc(m[3].replace(/<text:s[^>]*\/>/g,' ').replace(/<[^>]+>/g,''));
+const nm=(m[2].match(/text:style-name="([^"]+)"/)||[])[1];
+return nm&&boldStyles.has(nm)&&t.trim()?'\x01'+t.trim()+'\x02':t}).join(' ').trim();
 if(ps)cells.push(ps)}
 if(cells.length)lines.push(cells.join(' '))}
-if(!hasRow)for(const m of xml.matchAll(/<text:[ph][^>]*>([\s\S]*?)<\/text:[ph]>/g)){
-const t=xmlUnesc(m[1].replace(/<text:s[^>]*\/>/g,' ').replace(/<text:tab[^>]*\/>/g,' ').replace(/<[^>]+>/g,'')).trim();
+if(!hasRow)for(const m of xml.matchAll(/<text:([ph])([^>]*)>([\s\S]*?)<\/text:\1>/g)){
+let t=xmlUnesc(m[3].replace(/<text:s[^>]*\/>/g,' ').replace(/<text:tab[^>]*\/>/g,' ').replace(/<[^>]+>/g,'')).trim();
+const nm=(m[2].match(/text:style-name="([^"]+)"/)||[])[1];
+if(nm&&boldStyles.has(nm)&&t&&!t.includes('\x01'))t='\x01'+t+'\x02';
 if(t)lines.push(t)}
 if(!lines.length)throw new Error('文件里没提取到文字');
 return lines.join('\n')}
 function extractHtml(text){
 let s=text.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ')
-.replace(/<!--[\s\S]*?-->/g,' ');
+.replace(/<!--[\s\S]*?-->/g,' ')
+.replace(/<\s*(?:b|strong)(?:\s[^>]*)?>/gi,'\x01').replace(/<\/\s*(?:b|strong)\s*>/gi,'\x02')
+.replace(/<\s*(?:span|font)\b[^>]*style\s*=\s*["'][^"']*font-weight\s*:\s*(?:bold|[6-9]00)[^"']*["'][^>]*>([\s\S]*?)<\/\s*(?:span|font)\s*>/gi,'\x01$1\x02');
 s=s.replace(/<\s*br[^>]*>/gi,'\n').replace(/<\/\s*(p|div|li|tr|h[1-6]|blockquote|section|article)\s*>/gi,'\n')
 .replace(/<\/\s*(td|th)\s*>/gi,' ').replace(/<[^>]+>/g,'');
 return xmlUnesc(s).split('\n').map(x=>x.replace(/[ \t\u00a0]+/g,' ').trim()).filter(Boolean).join('\n')}
 function extractRtf(text){
 const skip=new Set(['fonttbl','colortbl','stylesheet','info','pict','object','header','footer','footnote','annotation','themedata','colorschememapping','latentstyles','datastore','generator','filetbl','revtbl','rsidtbl','mmathPr','wgrffmtfilter','listtable','listoverridetable','pgptbl','protusertbl']);
-let out='',pending=[],i=0,ucSkip=1,skipChars=0;const stack=[];let skipping=0;
+let out='',pending=[],i=0,ucSkip=1,skipChars=0;const stack=[];let skipping=0,bold=false;
 const flush=()=>{if(pending.length){out+=decodeTextBytes(new Uint8Array(pending));pending=[]}};
 while(i<text.length){const c=text[i];
-if(c==='{'){flush();stack.push({skipping,ucSkip});i++;continue}
-if(c==='}'){flush();const st=stack.pop();if(st){skipping=st.skipping;ucSkip=st.ucSkip}i++;continue}
+if(c==='{'){flush();stack.push({skipping,ucSkip,bold});i++;continue}
+if(c==='}'){flush();const st=stack.pop();if(st){skipping=st.skipping;ucSkip=st.ucSkip;
+if(st.bold!==bold){bold=st.bold;if(!skipping)out+=bold?'\x01':'\x02'}}i++;continue}
 if(c==='\\'){flush();
 if(text[i+1]==="'"){const hex=text.substr(i+2,2);
 if(skipChars>0)skipChars--;
@@ -489,6 +626,8 @@ else if(word==='par'||word==='sect'||word==='page')out+='\n';
 else if(word==='line')out+='\n';
 else if(word==='tab'||word==='cell')out+=' ';
 else if(word==='row')out+='\n';
+else if(word==='b'||word==='ab'){const nb=arg!==0;if(nb!==bold){bold=nb;out+=bold?'\x01':'\x02'}}
+else if(word==='plain'){if(bold){bold=false;out+='\x02'}}
 else if(word==='uc')ucSkip=arg||0;
 else if(word==='u'){if(arg!==null){out+=String.fromCharCode(arg<0?arg+65536:arg);skipChars=ucSkip}}
 continue}
@@ -627,9 +766,11 @@ const streams=oleStreams(buf);
 const wb=streams.get('Workbook')||streams.get('Book');
 if(!wb)throw new Error('老.xls 里没找到工作簿');
 const dv=new DataView(wb.buffer,wb.byteOffset,wb.byteLength);
-let shared=[];const rows=new Map();let pendingFormula=null;
-const setCell=(r,c,v)=>{if(v===''||v===null||v===undefined)return;
-if(!rows.has(r))rows.set(r,new Map());rows.get(r).set(c,String(v).trim())};
+let shared=[];const rows=new Map();let pendingFormula=null;const fontWeights=[],xfFonts=[];
+const setCell=(r,c,v,ixfe)=>{if(v===''||v===null||v===undefined)return;
+let val=String(v).trim();
+if(ixfe!==undefined&&fontWeights[xfFonts[ixfe]]>=600&&val&&!val.includes('\x01'))val='\x01'+val+'\x02';
+if(!rows.has(r))rows.set(r,new Map());rows.get(r).set(c,val)};
 const rkVal=rk=>{let v;
 if(rk&2)v=rk>>2;
 else{const tmp=new ArrayBuffer(8),td=new DataView(tmp);
@@ -640,15 +781,17 @@ while(pos+4<=wb.length){const type=dv.getUint16(pos,true),len=dv.getUint16(pos+2
 const data=wb.subarray(pos+4,pos+4+len);
 const dd=new DataView(data.buffer,data.byteOffset,data.byteLength);
 try{
-if(type===0x00FC){shared=[];let p=8;const unique=dd.getUint32(4,true);
+if(type===0x0031){fontWeights.push(len>=8?dd.getUint16(6,true):400)}
+else if(type===0x00E0){xfFonts.push(len>=2?dd.getUint16(0,true):0)}
+else if(type===0x00FC){shared=[];let p=8;const unique=dd.getUint32(4,true);
 for(let i=0;i<unique&&p<data.length;i++){const[s,np]=biffString(data,p);shared.push(s);p=np}}
-else if(type===0x00FD)setCell(dd.getUint16(0,true),dd.getUint16(2,true),shared[dd.getUint32(6,true)]??'');
-else if(type===0x0203)setCell(dd.getUint16(0,true),dd.getUint16(2,true),dd.getFloat64(6,true));
-else if(type===0x027E)setCell(dd.getUint16(0,true),dd.getUint16(2,true),rkVal(dd.getUint32(6,true)));
+else if(type===0x00FD)setCell(dd.getUint16(0,true),dd.getUint16(2,true),shared[dd.getUint32(6,true)]??'',dd.getUint16(4,true));
+else if(type===0x0203)setCell(dd.getUint16(0,true),dd.getUint16(2,true),dd.getFloat64(6,true),dd.getUint16(4,true));
+else if(type===0x027E)setCell(dd.getUint16(0,true),dd.getUint16(2,true),rkVal(dd.getUint32(6,true)),dd.getUint16(4,true));
 else if(type===0x00BD){const r=dd.getUint16(0,true),c0=dd.getUint16(2,true);
 const cLast=dd.getUint16(len-2,true);
-for(let c=c0;c<=cLast;c++)setCell(r,c,rkVal(dd.getUint32(4+(c-c0)*6+2,true)))}
-else if(type===0x0204){const[s]=biffString(data,6);setCell(dd.getUint16(0,true),dd.getUint16(2,true),s)}
+for(let c=c0;c<=cLast;c++)setCell(r,c,rkVal(dd.getUint32(4+(c-c0)*6+2,true)),dd.getUint16(4+(c-c0)*6,true))}
+else if(type===0x0204){const[s]=biffString(data,6);setCell(dd.getUint16(0,true),dd.getUint16(2,true),s,dd.getUint16(4,true))}
 else if(type===0x0006){pendingFormula=[dd.getUint16(0,true),dd.getUint16(2,true)];
 const res=dd.getFloat64(6,true);
 if(!(data[12]===0xFF&&data[13]===0xFF))setCell(pendingFormula[0],pendingFormula[1],res)}
@@ -723,9 +866,9 @@ const printable=(asText.match(/[\u4e00-\u9fffA-Za-z0-9\s，。；：、？！,.!
 if(asText.length&&printable/asText.length>0.7)return asText;
 throw new Error('不支持.'+ext+'，可导入 doc/docx/xls/xlsx/ppt/pptx/pdf/txt/md/csv/rtf/html/odt/ods/odp/epub/zip/json')}
 async function extractFileText(file){return extractBytesText(file.name,await file.arrayBuffer())}
-const Q_START=/^\s*(?:【[^】]{1,12}】\s*)?(?:第\s*)?(\d{1,4})\s*[.、．)）:：]\s*(.*)$/;
-const OPT_START=/^\s*([A-Ea-e])\s*[.、．)）:：]\s*(.*)$/;
-const ANS_LINE=/^\s*(?:【?答案】?|正确答案|参考答案|Answer)\s*[:：]?\s*([A-Ea-e对错√×TFtf]+)\s*$/;
+const Q_START=/^\s*\x01?\s*(?:【[^】]{1,12}】\s*)?(?:第\s*)?(\d{1,4})\s*[.、．)）:：]\s*(.*)$/;
+const OPT_START=/^\s*(\x01)?\s*([A-Ea-e])(\x02)?\s*[.、．)）:：]\s*(.*)$/;
+const ANS_LINE=/^\s*(?:【\s*(?:正确答案|参考答案|标准答案|答案)\s*】|(?:正确答案|参考答案|标准答案|答案|Answer))\s*(?:是|为)?\s*[:：]?\s*(?:选\s*)?([A-Ea-e对错√×TFtf]+)\s*(?:项)?\s*[。.]?\s*$|^\s*(?:故选|应选|所以选|答案选)\s*([A-Ea-e][A-Ea-e\s,，、]*)\s*[。.]?\s*$/;
 const EXP_LINE=/^\s*(?:【?解析】?|解释|说明)\s*[:：]\s*(.*)$/;
 
 const META_LABELS='难度系数|难度等级|难度|区分度|知识点编号|知识点|知识要点|考点编号|考点|考查内容|考查目标|考查点|考查|所属章节|章节编号|章节|来源|出处|题型|题目类型|题干类型|分值|分数|能力要求|认知层次|认知水平|教学目标|学习目标|页码|题目编号|试题编号|题目ID|试题ID|题号|编号|ID|课程名称|课程|科目|学科|适用专业|适用年级|适用对象|命题人|作者|年份|年度|学期|学校|学院|专业|年级|标签|关键词|重要程度|重要性|掌握程度|层次|等级|类别|分类|所属单元|单元|模块|专题|大纲要求|大纲|教材|参考教材|试卷名称|考试名称|试卷|版本|更新时间|创建时间|正确率|答对率|得分率|平均分|使用次数|备注';
@@ -751,7 +894,7 @@ function cleanMeta(v){let t=String(v??'').replace(/ /g,' ').trim();if(!t)return
  t=t.replace(/\s*(?:不区分知识点|无知识点|知识点不区分)\s*$/,'');
  t=t.replace(/\s+/g,' ').replace(/[\s|｜;；,，、]+$/,'').trim();
  return t}
-function isMetaLine(line){const t=String(line||'').trim();if(!t)return true;
+function isMetaLine(line){const t=String(line||'').replace(/[\x01\x02]/g,'').trim();if(!t)return true;
  if(/^(?:第?\d+\s*页|[-—]\s*\d+\s*[-—]|Page\s*\d+)$/i.test(t))return true;
  if(new RegExp('^(?:'+META_LABELS+')\\s*(?:[:：=]|\\s+(?=[\\d易中难简]))','i').test(t))return true;
  if(/^(?:不区分知识点|无知识点)$/.test(t)||/^\d{12,}$/.test(t))return true;
@@ -764,54 +907,241 @@ function isMetaLine(line){const t=String(line||'').trim();if(!t)return true;
  const heads=(t.match(/题干|题目|选项|正确答案|答案|解析|难度|知识点|章节|来源|题型|分值/g)||[]).length;
  if(heads>=3&&t.length<=90&&!/^[\d【]/.test(t)&&/^(?:序号|编号|题干|题目|问题|选项|答案|解析)/.test(t)&&!/[？?。]/.test(t))return true;
  return false}
+function splitStemOptions(stem,existing){
+ const t=String(stem||'');
+ const marks=[...t.matchAll(/(?<![A-Za-z0-9])([A-E])\s*[.、．)）：:]\s*|(?<=[\s：:；;。)）])([A-E])(?=[\u3400-\u9fff0-9])/g)].map(m=>({index:m.index,0:m[0],1:m[1]||m[2],bare:!m[1]}));
+ if(marks.length<2)return null;
+ let best=null;
+ for(let i=0;i<marks.length;i++){
+  const run=[marks[i]];
+  for(let j=i+1;j<marks.length;j++){
+   if(marks[j][1].charCodeAt(0)===run[run.length-1][1].charCodeAt(0)+1)run.push(marks[j]);else break}
+  if(run.length<2)continue;
+  if(run.some(m=>m.bare)&&(run[0][1]!=='A'||run.length<3))continue;
+  const before=t.slice(0,run[0].index).trim();
+  if(before.replace(/\s/g,'').length<2)continue;
+  if(/(?:维生素|维他命)$/.test(before))continue;
+  const opts={};let ok=true;
+  run.forEach((m,k)=>{const end=k+1<run.length?run[k+1].index:t.length;
+   const v=cleanMeta(t.slice(m.index+m[0].length,end));
+   if(!v)ok=false;opts[m[1]]=v});
+  if(!ok)continue;
+  const vals=Object.values(opts);
+  if(vals.every(v=>v===vals[0]))continue;
+  const missing=Object.keys(opts).filter(k=>!existing[k]);
+  const matching=Object.keys(opts).filter(k=>existing[k]&&existing[k]===opts[k]);
+  const existingCount=Object.keys(existing).length;
+  if(!(existingCount<2||missing.length||matching.length>=2))continue;
+  if(run[0][1]!=='A'&&existingCount<2&&!existing[run[0][1]])continue;
+  const score=run.length*10+missing.length;
+  if(!best||score>best.score)best={score,stem:cleanMeta(before),opts}}
+ return best}
+/* 判断题：题干带 (A)。/(B)。/（对）/（错）/（√）/（×）标记，或答案是对/错，或判断题分节下无选项，
+   统一补 A.正确 B.错误 两个选项，A=正确、B=错误；旧题库启动清理时同样自动修复 */
+function normalizeJudgment(q){
+ const mapAns=v=>{v=String(v||'').trim().toUpperCase();
+  if(['A','对','√','✓','T','TRUE','正确'].includes(v))return'A';
+  if(['B','错','×','✕','F','FALSE','错误'].includes(v))return'B';return''};
+ const keys=Object.keys(q.options||{});
+ /* 已有对错选项：统一成 正确/错误，答案对/错映射到字母 */
+ if(keys.length===2&&q.options.A&&q.options.B&&
+    /^(?:正确|对|√|✓|是)$/.test(q.options.A)&&/^(?:错误|错|×|✕|否)$/.test(q.options.B)){
+  q.options={A:'正确',B:'错误'};
+  const a=mapAns(q.answer);if(a)q.answer=a;return q}
+ let stem=String(q.stem||''),marker='';
+ let m=stem.match(/^\s*[（(【\[]\s*([AB对错√×✓✕TF])\s*[)）】\]]\s*[。.、:：]?\s*/i);
+ if(m&&stem.slice(m[0].length).trim().length>=4){marker=m[1];stem=stem.slice(m[0].length).trim()}
+ else{m=stem.match(/[（(【\[]\s*([AB对错√×✓✕TF])\s*[)）】\]]\s*[。.]?\s*$/i);
+  if(m&&stem.slice(0,m.index).trim().length>=4){marker=m[1];stem=stem.slice(0,m.index).trim()}}
+ if(marker){
+  q.stem=stem;
+  if(keys.length<3){q.options={A:'正确',B:'错误'};q.answer=mapAns(marker)}
+  else if(!q.answer)q.answer=mapAns(marker);
+  return q}
+ const a=mapAns(q.answer);
+ if(a&&['对','错','√','×','✓','✕','T','F'].includes(String(q.answer||'').trim().toUpperCase())){
+  if(!keys.length){q.options={A:'正确',B:'错误'};q.answer=a}
+  else{const want=a==='A'?'对':'错';
+   const hit=keys.find(k=>q.options[k]===want||q.options[k]===(a==='A'?'正确':'错误'));
+   if(hit)q.answer=hit}
+  return q}
+ /* 无选项但答案是 A/B（答案表给的判断题答案），或判断题分节下的无选项题：补对错选项 */
+ if(!keys.length&&(a||q._judge)){
+  q.options={A:'正确',B:'错误'};if(a)q.answer=a}
+ return q}
+function normalizeAnswerLetters(v){const t=String(v||'').trim().toUpperCase();
+ if(!/^[A-E\s,，、;；]+$/.test(t))return'';
+ return[...new Set(t.replace(/[^A-E]/g,''))].sort().join('')}
+function explicitQuestionType(v){const t=String(v||'').trim().toLowerCase();
+ if(['multi','multiple','多选','多选题','多项选择','多项选择题'].includes(t))return'multi';
+ if(['judge','judgment','truefalse','判断','判断题','是非','是非题'].includes(t))return'judge';
+ if(['single','单选','单选题','单项选择','单项选择题'].includes(t))return'single';
+ return''}
+function detectQuestionType(q){if(!q)return'single';
+ const keys=Object.keys(q.options||{});
+ if(q._judge||(keys.length===2&&/^(?:正确|对|√|✓|是)$/.test(q.options.A||'')&&/^(?:错误|错|×|✕|否)$/.test(q.options.B||'')))return'judge';
+ if(normalizeAnswerLetters(q.answer).length>1)return'multi';
+ const ex=explicitQuestionType(q.type||q.questionType||q.kind||q['题型']);
+ if(ex)return ex;
+ const stem=String(q.stem||'');
+ if(/^\s*(?:【|\[|（|\()?\s*(?:多项选择题|多选题|多选)(?=$|[\s】\]）):：、，,])/.test(stem)||/(?:题型|题目类型)\s*[:：]\s*(?:多项选择题|多选题|多选)/.test(stem))return'multi';
+ if(/^\s*(?:【|\[|（|\()?\s*(?:判断题|是非题|判断|是非)(?=$|[\s】\]）):：、，,])/.test(stem))return'judge';
+ return'single'}
+function questionType(q){return detectQuestionType(q)}
+function typeLabel(q){const t=questionType(q);return t==='multi'?'多选题':t==='judge'?'判断题':'单选题'}
+function typeBadge(q){const t=questionType(q);return `<span class="qtype ${t}">${typeLabel(q)}</span>`}
+function answerText(q){const a=normalizeAnswerLetters(q&&q.answer)||String((q&&q.answer)||'');
+ return a.split('').map(k=>q&&q.options&&q.options[k]?k+'. '+q.options[k]:k).join('；')}
+function pickedText(q,v){return String(v||'').split('').map(k=>q&&q.options&&q.options[k]?k+'. '+q.options[k]:k).join('；')}
 function cleanQuestion(q){if(!q||typeof q!=='object')return q;
- q.stem=cleanMeta(q.stem||q.question||q.title||'');
- if(Array.isArray(q.options)){const o={};q.options.forEach((v,i)=>{o['ABCDE'[i]]=cleanMeta(String(v).replace(/^\s*[A-Ea-e]\s*[.、．)）:：]\s*/,''))});q.options=o}
- else if(q.options&&typeof q.options==='object'){for(const k of Object.keys(q.options))q.options[k]=cleanMeta(String(q.options[k]??'').replace(/^\s*[A-Ea-e]\s*[.、．)）:：]\s*/,''));
+ const stripB=v=>String(v??'').replace(/[\x01\x02]/g,'');
+ const rawStem=stripB(q.stem||q.question||q.title||'');
+ const stemType=/^\s*(?:【|\[|（|\()?\s*(?:多项选择题|多选题|多选)(?=$|[\s】\]）):：、，,])/.test(rawStem)||/(?:题型|题目类型)\s*[:：]\s*(?:多项选择题|多选题|多选)/.test(rawStem)?'multi'
+  :/^\s*(?:【|\[|（|\()?\s*(?:判断题|是非题|判断|是非)(?=$|[\s】\]）):：、，,])/.test(rawStem)?'judge'
+  :/^\s*(?:【|\[|（|\()?\s*(?:单项选择题|单选题|单选)(?=$|[\s】\]）):：、，,])/.test(rawStem)?'single':'';
+ if(stemType&&!explicitQuestionType(q.type))q.type=stemType;
+ q.stem=cleanMeta(rawStem);
+ if(Array.isArray(q.options)){const o={};q.options.forEach((v,i)=>{o['ABCDE'[i]]=cleanMeta(stripB(v).replace(/^\s*[A-Ea-e]\s*[.、．)）:：]\s*/,''))});q.options=o}
+ else if(q.options&&typeof q.options==='object'){for(const k of Object.keys(q.options))q.options[k]=cleanMeta(stripB(q.options[k]).replace(/^\s*[A-Ea-e]\s*[.、．)）:：]\s*/,''));
   q.options=Object.fromEntries(Object.entries(q.options).sort().filter(([,v])=>v))}
  else q.options={};
- q.explain=cleanMeta(q.explain||q.explanation||'');
- q.answer=String(q.answer||'').trim().toUpperCase();
+ /* 修复旧题库：题干里塞着 A、B、C、D、 全部选项、options 为空时，启动自动拆出 */
+ {const rep=splitStemOptions(q.stem,q.options);
+  if(rep){q.stem=rep.stem;for(const k of Object.keys(rep.opts))if(!q.options[k])q.options[k]=rep.opts[k]}}
+ /* 修复旧版同行选项粘连：C 选项里藏着「D. …」且 D 缺失时自动拆开（链式 C→D→E） */
+ for(const k of ['A','B','C','D']){
+  if(!q.options[k])continue;
+  let guard=0;
+  while(guard++<4){const next=String.fromCharCode(k.charCodeAt(0)+1);
+   if(next>'E'||q.options[next])break;
+   const v=String(q.options[k]||'');
+   const m=v.match(new RegExp('^(.{1,}?)(?:(?<![A-Za-z0-9])'+next+'\\s*[.、．)）]\\s*|(?<=[\\s。；;])'+next+'(?=[\\u3400-\\u9fff]))(\\S[\\s\\S]*)$'));
+   if(!m)break;
+   q.options[k]=cleanMeta(m[1]);q.options[next]=cleanMeta(m[2])}}
+ q.options=Object.fromEntries(Object.entries(q.options).sort().filter(([,v])=>v));
+ q.explain=cleanMeta(stripB(q.explain||q.explanation||''));
+ q.answer=normalizeAnswerLetters(q.answer)||String(q.answer||'').trim().toUpperCase();
+ normalizeJudgment(q);
+ q.answer=normalizeAnswerLetters(q.answer)||q.answer;
+ q.type=detectQuestionType(q);
  return q}
 function extractInlineAnswer(text){const t=String(text||'');
- const mm=t.match(/(?:【?答案】?|正确答案|参考答案)\s*(?:是|为)?\s*[:：]?\s*([A-Ea-e对错√×])(?![A-Za-z])/);
+ let mm=t.match(/(?:【\s*(?:正确答案|参考答案|标准答案|答案)\s*】|(?:正确答案|参考答案|标准答案|答案))\s*(?:是|为)?\s*[:：]?\s*(?:选\s*)?([A-Ea-e](?:\s*[,，、]?\s*[A-Ea-e]){0,4}|[对错√×])(?![A-Za-z的误])/);
+ if(mm&&mm.index>=4)return[(t.slice(0,mm.index)+' '+t.slice(mm.index+mm[0].length)).trim(),mm[1].toUpperCase()];
+ mm=t.match(/(?:故选|应选|所以选|答案选)\s*([A-Ea-e](?:\s*[,，、]?\s*[A-Ea-e]){0,4})(?![A-Za-z])/);
  if(mm&&mm.index>=4)return[(t.slice(0,mm.index)+' '+t.slice(mm.index+mm[0].length)).trim(),mm[1].toUpperCase()];
  return[t,'']}
-function splitInline(text){const parts=text.split(/(?<![A-Za-z])([A-E])\s*[.、．)）]\s*/);
- if(parts.length>=5&&parts[1]==='A'){const opts={};
-  for(let i=1;i<parts.length-1;i+=2)opts[parts[i]]=cleanMeta(parts[i+1]);
-  return[cleanMeta(parts[0]),opts]}
+function extractBracketAnswer(text){const t=String(text||'');let m;
+ m=t.match(/[（(【\[]\s*答案\s*[:：]?\s*([A-E](?:\s*[,，、]?\s*[A-E]){0,4})\s*[)）】\]]/);
+ if(!m)m=t.match(/[（(【\[]\s*([A-E](?:\s*[,，、]?\s*[A-E]){0,4})\s*[)）】\]]\s*[。.]?\s*$/);
+ if(!m)m=t.match(/(?:_{2,}|＿{2,})\s*[（(]\s*([A-E](?:\s*[,，、]?\s*[A-E]){0,4})\s*[)）]/);
+ if(!m)m=t.match(/[（(]\s*([A-E](?:\s*[,，、]?\s*[A-E]){0,4})\s*[)）]\s*(?:[，。；：、]|_{2,})/);
+ if(m&&m.index>=2)return[(t.slice(0,m.index)+'（ ）'+t.slice(m.index+m[0].length)).replace(/\s+/g,' ').trim(),normalizeAnswerLetters(m[1])||m[1]];
+ return[t,'']}
+function stripOptionMarker(content){let t=String(content||'').trim(),marked=false;
+ if(/^[√✓✔★]\s*/.test(t)){marked=true;t=t.replace(/^[√✓✔★]\s*/,'')}
+ if(/[√✓✔★]\s*$/.test(t)){marked=true;t=t.replace(/[√✓✔★]\s*$/,'').trim()}
+ if(/[（(【\[]\s*(?:正确|正确答案)\s*[)）】\]]\s*$/.test(t)){marked=true;t=t.replace(/[（(【\[]\s*(?:正确|正确答案)\s*[)）】\]]\s*$/,'').trim()}
+ return[t,marked]}
+function keyPairs(line,minPairs){const t=String(line||'').trim();
+ let m=t.match(/^(\d{1,4})\s*[-~～—–]\s*(\d{1,4})\s*[:：]?\s*([A-Ea-e][A-Ea-e\s,，、;；]*)$/);
+ if(m){const letters=m[3].replace(/[^A-Ea-e]/g,'').toUpperCase(),start=+m[1],end=+m[2];
+  if(end>=start&&end-start<500&&letters.length===end-start+1)return letters.split('').map((a,i)=>[start+i,a]);
+  return null}
+ const pairs=[...t.matchAll(/(?:^|[\s,，;；、|])(\d{1,4})\s*[.、．)）:：]?\s*([A-Ea-e])(?=$|[\s,，;；、|])/g)];
+ const rest=t.replace(/(?:^|[\s,，;；、|])\d{1,4}\s*[.、．)）:：]?\s*[A-Ea-e](?=$|[\s,，;；、|])/g,'').replace(/[\s,，;；、|]/g,'');
+ if(pairs.length>=(minPairs||2)&&!rest)return pairs.map(x=>[+x[1],x[2].toUpperCase()]);
+ return null}
+function keySequence(line){const t=String(line||'').trim();
+ if(/^[A-Ea-e\s,，、;；]+$/.test(t)){const letters=t.replace(/[^A-Ea-e]/g,'').toUpperCase();
+  if(letters.length>=3)return letters.split('')}
+ return null}
+function splitInline(text){let parts=text.split(/(?<![A-Za-z])([A-E])\s*[.、．)）]\s*/);
+ if(parts.length<5)parts=text.split(/(?<=[\s：:；;。)）])([A-E])(?=[\u3400-\u9fff0-9])/);
+ const letters=[];for(let i=1;i<parts.length;i+=2)letters.push(parts[i]);
+ const sequential=letters.length>=2&&letters.every((l,i)=>i===0||l.charCodeAt(0)===letters[i-1].charCodeAt(0)+1);
+ const stemBefore=String(parts[0]||'').replace(/[\x01\x02\s]/g,'');
+ if(sequential&&(letters[0]==='A'||!stemBefore)){const opts={};
+  for(let i=1;i<parts.length-1;i+=2){let v=parts[i+1];
+   const prev=i===1?parts[0]:parts[i-1];
+   if(/\x01\s*$/.test(prev||''))v='\x01'+v.replace(/\x02/g,'')+'\x02';
+   else if(/^\x02/.test(v))v='\x01'+v.slice(1).replace(/\x02/g,'')+'\x02';
+   opts[parts[i]]=cleanMeta(v)}
+  return[cleanMeta(parts[0].replace(/\x01\s*$/,'')),opts]}
  return[cleanMeta(text),{}]}
 function parseQuestions(text){
- text=String(text||'').replace(/\r\n?/g,'\n')
+ text=String(text||'').replace(/\*\*([^\*\n]{1,300}?)\*\*/g,'\x01$1\x02')
+  .replace(/__([^_\n]{1,300}?)__/g,'\x01$1\x02')
+  .replace(/<\s*(?:b|strong)(?:\s[^>]*)?>/gi,'\x01').replace(/<\/\s*(?:b|strong)\s*>/gi,'\x02')
+  .replace(/\r\n?/g,'\n').replace(/[Ａ-Ｅａ-ｅ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
   .replace(/^[ \t]*(?:我的答案|作答|学生答案|得分|本题得分|教师批语|批语|评语)\s*[:：][^\n]*$/gm,'')
   .replace(/(?:我的答案|作答|学生答案)\s*[:：]\s*[A-Ea-e对错√×]+\s*[；;，,]?\s*/g,'')
   .replace(/答案解析\s*[:：]/g,'解析：')
   .replace(/((?:正确答案|参考答案|答案)\s*[:：]\s*[A-Ea-e对错√×]+)\s*[；;]/g,'$1\n')
-  .replace(/([（(]\s*(?:单选题|多选题|判断题|填空题|简答题|名词解释|论述题|案例分析题?)\s*[,，]?\s*\d*(?:\.\d+)?\s*分?\s*[)）])/g,'')
-  .replace(/【(?:单选题|多选题|判断题|填空题|简答题|名词解释|论述题|案例分析题?)】/g,'');const answerKey={};
- const m=text.match(/(?:参考答案|答案汇总|答案)\s*[:：]?\s*\n?((?:\s*\d{1,4}\s*[.、．)）:：]?\s*[A-Ea-e][\s,，;；]*)+)\s*$/);
- if(m&&(m[1].match(/\d/g)||[]).length>=3){
-  for(const a of m[1].matchAll(/(\d{1,4})\s*[.、．)）:：]?\s*([A-Ea-e])/g))answerKey[+a[1]]=a[2].toUpperCase();
-  text=text.slice(0,m.index)}
- const questions=[];let cur=null;
+  .replace(/[（(]\s*(单项选择题|多项选择题|单选题|多选题|判断题|是非题)\s*[,，]?\s*\d*(?:\.\d+)?\s*分?\s*[)）]/g,'【$1】')
+  .replace(/[（(]\s*(?:填空题|简答题|名词解释|论述题|案例分析题?)\s*[,，]?\s*\d*(?:\.\d+)?\s*分?\s*[)）]/g,'')
+  .replace(/【(?:填空题|简答题|名词解释|论述题|案例分析题?)】/g,'')
+  .replace(/^(\s*\x01?\s*\d{1,4})\s*\n\s*([、.．)）:：])/gm,'$1$2')
+  .replace(/^(\s*\x01?\s*[A-Ea-e])\s*\n\s*([.、．)）:：])/gm,'$1$2');const answerKey={};
+ const answerSeq=[];
+ const addKey=(num,ans)=>{ans=String(ans).toUpperCase();if(num&&!(num in answerKey))answerKey[num]=ans;answerSeq.push({num:num||answerSeq.length+1,ans})};
+ {const srcLines=text.split('\n'),kept=[];let inKey=false;
+  for(let i=0;i<srcLines.length;i++){const line=srcLines[i],t=line.replace(/[\x01\x02]/g,'').trim();
+   const head=t.match(/^(?:【\s*)?(参考答案|标准答案|答案汇总|答案表|答案一览|试题答案|正确答案|答案)(?:\s*】)?\s*[:：]?\s*(.*)$/);
+   if(head&&!/^(?:答案|正确答案)$/.test(head[1])){const rest=head[2].trim();
+    if(!rest){inKey=true;continue}
+    const kp=keyPairs(rest,2),ks=keySequence(rest);
+    if(kp){kp.forEach(([n,a])=>addKey(n,a));inKey=true;continue}
+    if(ks){ks.forEach(a=>addKey(answerSeq.length+1,a));inKey=true;continue}
+    const am=rest.match(/^([A-Ea-e][A-Ea-e\s,，、]*)$/);
+    if(am&&am[1].replace(/[^A-Ea-e]/g,'').length>=3){am[1].replace(/[^A-Ea-e]/g,'').toUpperCase().split('').forEach(a=>addKey(answerSeq.length+1,a));inKey=true;continue}}
+   if(inKey){
+    if(!t)continue;
+    const kp=keyPairs(t,1);if(kp){kp.forEach(([n,a])=>addKey(n,a));continue}
+    const ks=keySequence(t);if(ks){ks.forEach(a=>addKey(answerSeq.length+1,a));continue}
+    const am=t.match(/^答案\s*[:：]?\s*([A-Ea-e][A-Ea-e\s,，、]*)$/);
+    if(am){am[1].replace(/[^A-Ea-e]/g,'').toUpperCase().split('').forEach(a=>addKey(answerSeq.length+1,a));continue}
+    if(/^[A-Ea-e]$/.test(t)){addKey(answerSeq.length+1,t);continue}
+    inKey=false}
+   const kp2=keyPairs(t,3);
+   if(kp2){kp2.forEach(([n,a])=>addKey(n,a));continue}
+   if(/^题号\s*[:：]?\s*[\d\s,，、]+$/.test(t)&&i+1<srcLines.length){
+    const nums=(t.match(/\d+/g)||[]).map(Number);
+    const nx=srcLines[i+1].trim().match(/^答案\s*[:：]?\s*([A-Ea-e][A-Ea-e\s,，、]*)$/);
+    if(nx){const letters=nx[1].replace(/[^A-Ea-e]/g,'').toUpperCase();
+     if(letters.length===nums.length&&nums.length>=2){nums.forEach((n,j)=>addKey(n,letters[j]));i++;continue}}}
+   kept.push(line)}
+  text=kept.join('\n')}
+ const questions=[];let cur=null,sectionJudge=false,sectionType='single';
  const finish=()=>{if(cur&&cur.stem){
    if(!cur.answer){const fields=[['stem',null],['explain',null],
      ...Object.keys(cur.options).sort().reverse().map(k=>['options',k])];
     for(const[fk,kk]of fields){const val=kk?cur.options[kk]:cur[fk];if(!val)continue;
-     const mm=val.match(/(?:【?答案】?|正确答案|参考答案)\s*[:：]?\s*([A-Ea-e])(?![A-Za-z])/);
+     const mm=val.match(/(?:【?答案】?|正确答案|参考答案)\s*[:：]?\s*([A-Ea-e](?:\s*[,，、]?\s*[A-Ea-e]){0,4})(?![A-Za-z])/);
      if(mm&&(fk!=='stem'||mm.index>=4)){cur.answer=mm[1].toUpperCase();
       const cleaned=(val.slice(0,mm.index)+' '+val.slice(mm.index+mm[0].length)).trim();
       if(kk)cur.options[kk]=cleaned;else cur[fk]=cleaned;break}}}
+   {const markedOpts=[];
+    for(const k of Object.keys(cur.options)){const[txt,marked]=stripOptionMarker(cur.options[k]);
+     cur.options[k]=txt;if(marked)markedOpts.push(k)}
+    if(markedOpts.length&&!cur.answer){cur.answer=markedOpts.sort().join('');
+     if(markedOpts.length>1)cur.type='multi'}}
+   if(!cur.answer){const boldOpts=[];
+    for(const k of Object.keys(cur.options).sort()){
+     const raw=String(cur.options[k]||'');
+     const total=raw.replace(/[\x01\x02\s]/g,'').length;
+     let boldChars=0;
+     for(const m of raw.matchAll(/\x01([\s\S]*?)(?:\x02|$)/g))boldChars+=m[1].replace(/\s/g,'').length;
+     if((cur._boldOpts&&cur._boldOpts[k])||(total>0&&boldChars>=1&&boldChars/total>=0.45))boldOpts.push(k)}
+    if(boldOpts.length){cur.answer=boldOpts.join('');if(boldOpts.length>1)cur.type='multi'}}
+   delete cur._boldOpts;delete cur._awaitAns;
    cleanQuestion(cur);
+   {const[stem2,bAns]=extractBracketAnswer(cur.stem);if(bAns){cur.stem=stem2;if(!cur.answer)cur.answer=bAns}}
    if(!cur.stem||(/^(?:单项选择题|多项选择题|选择题|判断题|是非题|填空题|简答题|名词解释|论述题|单选题|多选题)$/.test(cur.stem)&&!Object.keys(cur.options).length&&!cur.answer)){cur=null;return}
-   if(!cur.answer&&answerKey[cur.num])cur.answer=answerKey[cur.num];
-   if(!cur.answer){const mm=cur.stem.match(/[（(]\s*(?:答案\s*[:：]?\s*)?([A-E])\s*[)）]\s*$/);
-    if(mm){cur.answer=mm[1];cur.stem=cur.stem.slice(0,mm.index).trim()}}
    if(!cur.answer){const fields=[['explain',null],['stem',null],
      ...Object.keys(cur.options).sort().reverse().map(k=>['options',k])];
     for(const[fk,kk]of fields){const val=kk?cur.options[kk]:cur[fk];if(!val)continue;
-     const mm=val.match(/(?:【?答案】?|正确答案|参考答案)\s*[:：]?\s*([A-Ea-e])(?![A-Za-z])\s*(?:解析\s*[:：]\s*([\s\S]*))?$/);
+     const mm=val.match(/(?:【?答案】?|正确答案|参考答案)\s*[:：]?\s*([A-Ea-e](?:\s*[,，、]?\s*[A-Ea-e]){0,4})(?![A-Za-z])\s*(?:解析\s*[:：]\s*([\s\S]*))?$/);
      if(mm){cur.answer=mm[1].toUpperCase();
       const cleaned=val.slice(0,mm.index).trim();
       if(kk)cur.options[kk]=cleaned;else cur[fk]=cleaned;
@@ -822,20 +1152,34 @@ function parseQuestions(text){
     const hit=Object.keys(cur.options).find(k=>cur.options[k]===want);
     if(hit)cur.answer=hit;
     else if(!Object.keys(cur.options).length){cur.options={A:'对',B:'错'};cur.answer=want==='对'?'A':'B'}}
+   normalizeJudgment(cur);cur.answer=normalizeAnswerLetters(cur.answer)||cur.answer;cur.type=detectQuestionType(cur);delete cur._judge;
    cur.options=Object.fromEntries(Object.entries(cur.options).sort().filter(([,v])=>v));
    questions.push(cur)}
   cur=null};
- for(const raw of text.split('\n')){const line=raw.trim();if(!line||isMetaLine(line))continue;let mm;
-  if(cur&&cur._awaitAns&&/^[A-Ea-e]$/.test(line)){cur.answer=line.toUpperCase();cur._awaitAns=false;continue}
-  if(cur&&/^(?:【?答案】?|正确答案|参考答案)\s*[:：]?$/.test(line)){cur._awaitAns=true;continue}
-  if(cur&&(mm=line.match(ANS_LINE))){cur.answer=mm[1].toUpperCase();continue}
-  if(cur&&(mm=line.match(EXP_LINE))){const ex=cleanMeta(mm[1]);if(ex)cur.explain=(cur.explain+' '+ex).trim();continue}
+ for(const raw of text.split('\n')){const line=raw.trim();if(!line)continue;let mm;
+  {const hp=line.replace(/[\x01\x02]/g,'');
+   if(hp.length<=60&&!/。/.test(hp)&&/^(?:[一二三四五六七八九十百\d]+[、.．)]\s*)?(?:【|\[|（|\()?\s*(?:判断题|是非题|判断|是非)(?=$|[\s（(【\[:：、，,])/.test(hp)){sectionJudge=true;sectionType='judge';finish();continue}
+   if(hp.length<=60&&!/。/.test(hp)&&/^(?:[一二三四五六七八九十百\d]+[、.．)]\s*)?(?:【|\[|（|\()?\s*(多项选择题|多选题|多选|单项选择题|单选题|单选|选择题|填空题|简答题|名词解释|论述题)(?=$|[\s（(【\[:：、，,])/.test(hp)){
+    const hm=hp.match(/多项选择题|多选题|多选|单项选择题|单选题|单选/);
+    sectionJudge=false;sectionType=hm&&/多/.test(hm[0])?'multi':'single';finish();continue}}
+  if(isMetaLine(line))continue;
+  /* 无编号判断题逐行排列：（A）。…（B）。… 每行一题，不拼到上一题题干里 */
+  if(cur&&/^\s*[（(【\[]\s*[AB对错√×]\s*[)）】\]]/.test(cur.stem)&&
+     /^\s*[（(【\[]\s*[AB对错√×]\s*[)）】\]]\s*[。.、:：]?\s*\S/.test(line)){
+   finish();cur={num:questions.length+1,stem:cleanMeta(line),options:{},answer:'',explain:'',_judge:true,type:'judge'};continue}
+  if(cur&&cur._awaitAns&&/^[A-Ea-e][A-Ea-e\s,，、]*$/.test(line)){cur.answer=normalizeAnswerLetters(line);if(cur.answer.length>1)cur.type='multi';cur._awaitAns=false;continue}
+  const linePlain=line.replace(/[\x01\x02]/g,'');
+  if(cur&&/^(?:【\s*(?:正确答案|参考答案|答案)\s*】|(?:正确答案|参考答案|标准答案|答案))\s*[:：]?$/.test(linePlain)){cur._awaitAns=true;continue}
+  if(cur&&(mm=linePlain.match(ANS_LINE))){cur.answer=(mm[1]||mm[2]).toUpperCase();continue}
+  if(cur&&(mm=linePlain.match(EXP_LINE))){const ex=cleanMeta(mm[1]);if(ex)cur.explain=(cur.explain+' '+ex).trim();continue}
   if((mm=line.match(Q_START))&&(!cur||Object.keys(cur.options).length||cur.answer||+mm[1]===cur.num+1)){
    finish();const[rawStem,inlineAns]=extractInlineAnswer(mm[2].trim());
    const[stem,opts]=splitInline(rawStem);
-   cur={num:+mm[1],stem,options:opts,answer:inlineAns,explain:''};continue}
-  if(cur&&(mm=line.match(OPT_START))&&(!cur.answer||!(mm[1].toUpperCase() in cur.options))){
-   const letter=mm[1].toUpperCase();let[content,optAns]=extractInlineAnswer(mm[2].trim());
+   cur={num:+mm[1],stem,options:opts,answer:inlineAns,explain:'',_judge:sectionJudge||/判断题|是非题/.test(line),type:/多项选择题|多选题|多选/.test(line)?'multi':/判断题|是非题/.test(line)?'judge':/单项选择题|单选题|单选/.test(line)?'single':sectionType};continue}
+  if(cur&&(mm=line.match(OPT_START))&&(!cur.answer||!(mm[2].toUpperCase() in cur.options))){
+   const letter=mm[2].toUpperCase();
+   if(mm[1]){cur._boldOpts=cur._boldOpts||{};cur._boldOpts[letter]=true}
+   let[content,optAns]=extractInlineAnswer(mm[4].trim());
    if(optAns&&!cur.answer)cur.answer=optAns;
    const[,more]=splitInline(letter+'. '+content);
    if(Object.keys(more).length>1)Object.assign(cur.options,more);else cur.options[letter]=cleanMeta(content);
@@ -843,14 +1187,25 @@ function parseQuestions(text){
   const[lineNoAns,lineAns]=extractInlineAnswer(line);
   const cleaned=cleanMeta(lineNoAns);if(!cleaned){if(cur&&lineAns&&!cur.answer)cur.answer=lineAns;continue}
   if(cur&&lineAns&&!cur.answer)cur.answer=lineAns;
-  if(!cur)cur={num:questions.length+1,stem:cleaned,options:{},answer:lineAns,explain:''};
+  if(!cur)cur={num:questions.length+1,stem:cleaned,options:{},answer:lineAns,explain:'',_judge:sectionJudge,type:/多项选择题|多选题|多选/.test(line)?'multi':sectionType};
   else if(Object.keys(cur.options).length&&!cur.answer){
-   const last=Object.keys(cur.options).sort().pop();cur.options[last]=cleanMeta(cur.options[last]+' '+cleaned)}
+   const last=Object.keys(cur.options).sort().pop();
+   const[,more]=splitInline(last+'. '+cur.options[last]+' '+lineNoAns);
+   if(Object.keys(more).length>1)Object.assign(cur.options,more);
+   else cur.options[last]=cleanMeta(cur.options[last]+' '+cleaned)}
   else if(!Object.keys(cur.options).length){const[stem,opts]=splitInline(lineNoAns);
    if(Object.keys(opts).length){if(stem)cur.stem=cleanMeta(cur.stem+' '+stem);Object.assign(cur.options,opts)}
    else cur.stem=cleanMeta(cur.stem+' '+cleaned)}
   else cur.explain=cleanMeta(cur.explain+' '+cleaned)}
- finish();questions.forEach((q,i)=>q.id=i+1);return questions}
+ finish();
+ {const nums=questions.map(q=>q.num),dup=new Set(nums).size!==nums.length;
+  if(!dup)questions.forEach(q=>{if(!q.answer&&answerKey[q.num])q.answer=answerKey[q.num]});
+  const noAns=questions.filter(q=>!q.answer);
+  if(answerSeq.length&&noAns.length){
+   if(answerSeq.length===questions.length)questions.forEach((q,i)=>{if(!q.answer)q.answer=answerSeq[i].ans});
+   else if(answerSeq.length===questions.filter(q=>!q.answer).length)noAns.forEach((q,i)=>q.answer=answerSeq[i].ans);
+   else if(dup)noAns.forEach((q,i)=>{if(answerSeq[i])q.answer=answerSeq[i].ans})}}
+ questions.forEach((q,i)=>{q.id=i+1;q.answer=normalizeAnswerLetters(q.answer)||q.answer;q.type=detectQuestionType(q)});return questions}
 const SAMPLE=`1. 流行病学中，发病率的分母是？
 A. 观察期间的平均人口数
 B. 期末人口数
@@ -872,7 +1227,7 @@ C. 暴露与疾病无关联
 D. 无法判断
 答案：C
 解析：RR=1 说明暴露组与非暴露组发病风险相同。`;
-if(typeof module!=='undefined')module.exports={parseQuestions,cleanMeta,cleanQuestion,isMetaLine,extractInlineAnswer,extractDocx,extractPdf,extractDoc,extractXls,extractPpt,extractXlsx,extractPptx,extractOdf,extractRtf,extractHtml,extractCsv,extractBytesText,extractFileText,decodeTextBytes,SAMPLE};
+if(typeof module!=='undefined')module.exports={parseQuestions,cleanMeta,cleanQuestion,normalizeJudgment,questionType,typeLabel,detectQuestionType,isMetaLine,extractInlineAnswer,extractBracketAnswer,stripOptionMarker,keyPairs,extractDocx,extractPdf,extractDoc,extractXls,extractPpt,extractXlsx,extractPptx,extractOdf,extractRtf,extractHtml,extractCsv,extractBytesText,extractFileText,decodeTextBytes,SAMPLE};
 if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
@@ -992,11 +1347,11 @@ const AI_STYLE={
  generic:'【自带AI要求】请用编号标题分段完整讲解，不要只给结论，不要省略任何选项。'};
 function askText(q,target){const ai=target==='doubao'?{key:'doubao',brand:'豆包',name:'豆包'}:target==='deepseek'?{key:'deepseek',brand:'DeepSeek',name:'DeepSeek'}:deviceAi();
  const opts=Object.entries(q.options||{}).map(([k,v])=>k+'. '+v).join('\n');
- const mine=picked[q.id]?`\n我选了：${picked[q.id]}. ${q.options[picked[q.id]]||''}`:'';
- const ans=q.answer?`\n正确答案：${q.answer}. ${q.options[q.answer]||''}`:'\n（题库里没标答案，帮我判断，并说明判断依据）';
+ const mine=picked[q.id]?`\n我选了：${pickedText(q,picked[q.id])}`:'';
+ const ans=q.answer?`\n正确答案：${answerText(q)}`:'\n（题库里没标答案：请你根据题目判断正确答案，第一行必须先单独写「正确答案：X」（X是选项字母；多选题写全部正确字母，如「正确答案：ACD」），然后再按下面结构完整讲解，我要把这个字母保存回题库）';
  const exp=q.explain?`\n题库解析：${q.explain}`:'';
  const style=AI_STYLE[ai.key]||AI_STYLE.generic;
- return `${ai.name}，这题我不会，帮我完整讲讲，不要只用大白话，也不要只给结论。\n科目：${subjectOf(q)}\n题目：${q.stem}\n${opts}${mine}${ans}${exp}\n${style}\n请严格按下面结构完整输出，四部分缺一不可；先核对题库答案是否正确，如有误请明确指出并给出正确判断，不要盲从题库解析，也不要只复述它，要扩展讲解：\n1. 专业解析：用本科专业知识讲清核心概念的定义、原理/机制、公式或判断标准，并把本题条件代进去推导；说明正确答案为什么成立，再逐个分析每一个选项（包括我选的那个）：对/错、理由、属于概念混淆/条件不符/表述错误哪一种；如果我选错了，专门讲我为什么会选错、错在哪一步。\n2. 大白话：再用通俗的话或一个生活例子把上面的专业道理翻译一遍，让零基础也能听懂。\n3. 考点与易错点：提炼本知识点、考试常考角度、容易混淆的相近概念（做对比，讲清区别）、以及下次做题一眼识别的信号/关键词。\n4. 记忆口诀：最后给一个好记的口诀，并用一句话收束本题最核心的判断标准。\n完整性要求：全部选项都要分析到，四部分都要齐全；不确定的地方请标注不确定，不要编造。讲完请自检一遍有没有漏选项或漏部分，漏了就补上再结束。`}
+ return `${ai.name}，这题我不会，帮我完整讲讲，不要只用大白话，也不要只给结论。\n科目：${subjectOf(q)}\n题型：${typeLabel(q)}\n题目：${q.stem}\n${opts}${mine}${ans}${exp}\n${style}\n请严格按下面结构完整输出，四部分缺一不可；先核对题库答案是否正确，如有误请明确指出并给出正确判断，不要盲从题库解析，也不要只复述它，要扩展讲解：\n1. 专业解析：用本科专业知识讲清核心概念的定义、原理/机制、公式或判断标准，并把本题条件代进去推导；说明正确答案为什么成立，再逐个分析每一个选项（包括我选的那个）：对/错、理由、属于概念混淆/条件不符/表述错误哪一种；如果我选错了，专门讲我为什么会选错、错在哪一步。\n2. 大白话：再用通俗的话或一个生活例子把上面的专业道理翻译一遍，让零基础也能听懂。\n3. 考点与易错点：提炼本知识点、考试常考角度、容易混淆的相近概念（做对比，讲清区别）、以及下次做题一眼识别的信号/关键词。\n4. 记忆口诀：最后给一个好记的口诀，并用一句话收束本题最核心的判断标准。\n完整性要求：全部选项都要分析到，四部分都要齐全；不确定的地方请标注不确定，不要编造。讲完请自检一遍有没有漏选项或漏部分，漏了就补上再结束。`}
 function addQuestions(qs,append,wrongOldIds,memOld){
  qs.forEach(q=>{q.options=q.options||{};q.answer=q.answer||'';q.explain=q.explain||'';
   q.subject=String(q.subject||'未分类').trim()||'未分类'});
@@ -1016,7 +1371,7 @@ function finalizeImport(label,total,withAns,breakdown){
  saveBank();saveSmall();stats();
  const bd=names.map(n=>`${n} ${breakdown[n]}题`).join('、');
  chenSay(names.length===1?`「${names[0]}」导入好啦宝宝，回首页就能刷这一科🥰`:'各科都导入好啦宝宝，回首页选想学的那一科🥰');
- msg(`✅ ${label}：共导入 ${total} 题（${bd}），有答案 ${withAns} 题，题库共 ${bank.length} 题。回首页选科目开刷。没答案的题只看题不计分。`)}
+ msg(`✅ ${label}：共导入 ${total} 题（${bd}），有答案 ${withAns} 题，题库共 ${bank.length} 题。回首页选科目开刷。没答案的题刷到时可选自带AI、豆包或DeepSeek判答案，再手动标字母保存。`)}
 function setBank(qs,label,append,wrongOldIds,memOld){
  const breakdown={};qs.forEach(q=>{const k=String(q.subject||'未分类').trim()||'未分类';breakdown[k]=(breakdown[k]||0)+1});
  const withAns=qs.filter(q=>q.answer).length;
@@ -1141,11 +1496,16 @@ window.start=start;
 $('modeList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(b.dataset.mode)});
 $('continueBtn').onclick=()=>start('seq',true);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function markAnswerHtml(q){if(q.answer)return'';const keys=Object.keys(q.options||{});if(!keys.length)return'';
+ const multi=questionType(q)==='multi';
+ const title=`这题文档里没识别到答案，选一个AI判答案（自带AI / 豆包 / DeepSeek 任选），AI报出字母后回来点字母保存为正确答案${multi?'（多选点全部正确字母）':''}：`;
+ return `<div class="markans">${title}<div class="rowbtns">${keys.map(k=>`<button data-mark="${k}">${k}</button>`).join('')}</div><div class="judgerow"><button class="aijudge" data-aijudge="system">自带AI判答案</button><button class="aijudge alt" data-aijudge="doubao">豆包判答案</button><button class="aijudge alt" data-aijudge="deepseek">DeepSeek判答案</button></div></div>`}
 function feedbackHtml(q,k){let h='';
- if(!q.answer)h='<div class="fb">这题导入时没识别到答案，不计分。</div>';
+ if(!q.answer)h='<div class="fb">这题导入时没识别到答案，不计分。让AI判完后在下面标字母保存，下次就能正常计分啦。</div>'+markAnswerHtml(q);
  else if(k===q.answer)h='<div class="fb">✓ 答对了！'+CHEN_OK[q.id%CHEN_OK.length]+'</div>';
  else h=`<div class="fb">✕ 答错了，正确答案 ${q.answer}，已加入错题本。${CHEN_BAD[q.id%CHEN_BAD.length]}</div>`;
  if(q.explain)h+=`<div class="fb">解析：${esc(q.explain)}</div>`;
+ if(q.answer)h+=markAnswerHtml(q);
  return h}
 const MODE_NAME={exam:'模拟考试',wrong:'错题本',rand:'随机刷',seq:'顺序刷',mem:'背诵模式',memDont:'只背不会的'};
 let memRevealed=false;
@@ -1169,9 +1529,10 @@ function openPreview(){if(!queue.length)return;
  $('previewMeta').textContent=(MODE_NAME[mode]||mode)+' · 共 '+queue.length+' 题 · 已'+(isMem?'标记':'答')+' '+doneN+' 题，点哪题跳哪题';
  $('previewList').innerHTML=queue.map((q,i)=>{let cls='qrow',st='未答';
   if(isMem){if(mem[q.id]==='know'){cls+=' ok';st='✓ 会了'}else if(mem[q.id]==='dont'){cls+=' bad';st='✕ 不会'}else st='未标记'}
-  else if(picked[q.id]){if(q.answer&&picked[q.id]===q.answer){cls+=' ok';st='✓ 答对'}else if(q.answer){cls+=' bad';st='✕ 答错'}else{cls+=' done';st='已答'}}
+  else if(picked[q.id]){if(q.answer&&picked[q.id]===q.answer){cls+=' ok';st='✓ 答对'}else if(q.answer){cls+=' bad';st='✕ 答错'}else{cls+=' done';st='已答·无答案'}}
+  else if(!q.answer)st='无答案'
   if(i===idx){cls+=' cur';st='当前 · '+st}
-  return `<button class="${cls}" data-jump="${i}"><span class="num">${i+1}</span><span class="stem2">${esc(q.stem)}</span><span class="st">${st}</span></button>`}).join('');
+  return `<button class="${cls}" data-jump="${i}"><span class="num">${i+1}</span>${typeBadge(q)}<span class="stem2">${esc(q.stem)}</span><span class="st">${st}</span></button>`}).join('');
  $('previewOverlay').classList.add('on');
  const cur=$('previewList').querySelector('.qrow.cur');if(cur)cur.scrollIntoView({block:'center'})}
 function closePreview(){$('previewOverlay').classList.remove('on')}
@@ -1205,19 +1566,18 @@ function showMem(keepReveal){
    :mark==='dont'?'<span class="memtag dont">✕ 已标记不会</span>'
    :'<span class="memtag">未标记</span>';
  const opts=Object.entries(q.options||{}).map(([k,v])=>
-  `<div class="mopt${memRevealed&&k===q.answer?' right':''}"><span class="k">${k}</span><span>${esc(v)}</span></div>`).join('');
+  `<div class="mopt${memRevealed&&String(q.answer||'').includes(k)?' right':''}"><span class="k">${k}</span><span>${esc(v)}</span></div>`).join('');
  const ansArea=memRevealed
-  ?(q.answer?`<div class="ansbox">✓ 答案：${q.answer}. ${esc(q.options[q.answer]||'')}${q.explain?`<div class="exp">解析：${esc(q.explain)}</div>`:''}</div>`
-    :`<div class="ansbox">这题题库里没标答案${q.explain?`<div class="exp">解析：${esc(q.explain)}</div>`:''}<div class="exp">点「问自带AI解析」让自带AI判断🥰</div></div>`)
+  ?(q.answer?`<div class="ansbox">✓ 答案：${esc(answerText(q))}${q.explain?`<div class="exp">解析：${esc(q.explain)}</div>`:''}</div>${markAnswerHtml(q)}`
+    :`<div class="ansbox">这题题库里没标答案${q.explain?`<div class="exp">解析：${esc(q.explain)}</div>`:''}<div class="exp">让AI判完后在下面标字母保存🥰</div></div>${markAnswerHtml(q)}`)
   :`<div class="cover">🙈 答案遮住啦<br>先在心里背一遍，想好了再翻卡</div>`;
- box.innerHTML=`<div class="row muted"><span>第 ${idx+1} / ${queue.length} 张 · 会 ${know} · 不会 ${dont}</span><span>${esc(subjectOf(q))} · ${MODE_NAME[mode]}</span></div>
+ box.innerHTML=`<div class="row muted"><span>第 ${idx+1} / ${queue.length} 张 · 会 ${know} · 不会 ${dont}</span><span class="qmeta">${esc(subjectOf(q))} · ${MODE_NAME[mode]}</span><button id="previewBtn" class="previewmini">☰ 列表</button></div>
  <div class="progress"><i style="width:${idx/queue.length*100}%"></i></div>
- <div class="memcard">${tag}<div class="stem">${esc(q.stem)}</div>${opts}${ansArea}</div>
+ <div class="memcard">${tag} ${typeBadge(q)}<div class="stem">${esc(q.stem)}</div>${opts}${ansArea}</div>
  <button id="flipBtn" class="${memRevealed?'gray':''}">${memRevealed?'遮住答案':'翻卡看答案'}</button>
  <div class="markrow"><button class="dontbtn" id="memDontBtn">✕ 不会</button>
  <button class="knowbtn" id="memKnowBtn">✓ 会了</button></div>
- <div class="previewrow"><button id="previewBtn" class="line">☰ 题目列表预览</button></div>
- <div class="askrow"><button id="askXiaoAiBtn">问自带AI解析</button><button id="askDoubaoBtn">问豆包</button><button id="askDeepSeekBtn">问DeepSeek</button></div>
+  <div class="askrow"><button id="askXiaoAiBtn">问自带AI解析</button><button id="askDoubaoBtn">问豆包</button><button id="askDeepSeekBtn">问DeepSeek</button></div>
  <div style="height:74px"></div>`;
  bindAsk(q);
  $('flipBtn').onclick=()=>{memRevealed=!memRevealed;
@@ -1243,35 +1603,65 @@ function show(){if(mode==='mem'||mode==='memDont')return showMem();const box=$('
   <div class="grid"><button class="line" id="backHomeBtn">回首页</button><span></span></div>`;
   $('backHomeBtn').onclick=()=>go('home');
   deleteProgress(queueSubject,mode);flushSmall();window.scrollTo(0,0);return}
- const q=queue[idx],prev=picked[q.id];answered=!!prev;
- box.innerHTML=`<div class="row muted"><span>第 ${idx+1} / ${queue.length} 题 · 已对 ${score}</span><span>${esc(subjectOf(q))} · ${MODE_NAME[mode]}</span></div>
+ const q=queue[idx],prev=picked[q.id];answered=!!prev;multiSel=new Set(prev&&questionType(q)==='multi'?prev.split(''):[]);
+ box.innerHTML=`<div class="row muted"><span>第 ${idx+1} / ${queue.length} 题 · 已对 ${score}</span><span class="qmeta">${esc(subjectOf(q))} · ${MODE_NAME[mode]}</span><button id="previewBtn" class="previewmini">☰ 列表</button></div>
  <div class="progress"><i style="width:${idx/queue.length*100}%"></i></div>
+ <div class="qtypebar">${typeBadge(q)}<span class="tip">${questionType(q)==='multi'?'可多选，选完点确认':questionType(q)==='judge'?'判断对错':'只能选一个'}</span></div>
  <div class="stem">${esc(q.stem)}</div><div id="opts">`+
  Object.entries(q.options).map(([k,v])=>{let cls='opt';
-  if(prev){if(k===q.answer)cls+=' right';else if(k===prev)cls+=' wrong'}
+  if(prev){if(String(q.answer||'').includes(k))cls+=' right';else if(String(prev).includes(k))cls+=' wrong'}
   return `<button class="${cls}" data-k="${k}"><span class="k">${k}</span><span>${esc(v)}</span></button>`}).join('')+
- `</div><div id="fb">${prev?feedbackHtml(q,prev):''}</div>
- <div class="previewrow"><button id="previewBtn" class="line">☰ 题目列表预览</button></div>
- <div class="askrow"><button id="askXiaoAiBtn">问自带AI解析</button><button id="askDoubaoBtn">问豆包</button><button id="askDeepSeekBtn">问DeepSeek</button></div>
+ `</div>${questionType(q)==='multi'&&!prev?'<div class="confirmrow"><button id="multiConfirm" disabled>确认答案</button></div>':''}<div id="fb">${prev?feedbackHtml(q,prev):(q.answer?'':markAnswerHtml(q))}</div>
+  <div class="askrow"><button id="askXiaoAiBtn">问自带AI解析</button><button id="askDoubaoBtn">问豆包</button><button id="askDeepSeekBtn">问DeepSeek</button></div>
  <div style="height:74px"></div>`;
  bindAsk(q);
+ const mc=$('multiConfirm');if(mc)mc.onclick=()=>submitPick([...multiSel].sort().join(''));
  $('prevBtn').disabled=idx===0;
  $('nextBtn').textContent=idx===queue.length-1?'交卷看成绩':'下一题 →';
  saveSmall();window.scrollTo(0,0)}
+let multiSel=new Set();
+function submitPick(k){if(answered||!k)return;answered=true;const q=queue[idx];picked[q.id]=k;doneTotal++;
+ if(q.answer){if(k===q.answer){score++;wrongSet.delete(q.id);chenSay(CHEN_OK[Math.random()*CHEN_OK.length|0])}
+  else{wrongSet.add(q.id);chenSay(CHEN_BAD[Math.random()*CHEN_BAD.length|0])}}
+ document.querySelectorAll('#opts .opt').forEach(o=>{o.classList.remove('sel');
+  if(String(q.answer||'').includes(o.dataset.k))o.classList.add('right');
+  else if(String(k).includes(o.dataset.k))o.classList.add('wrong')});
+ const mc=$('multiConfirm');if(mc)mc.remove();
+ $('fb').innerHTML=feedbackHtml(q,k);saveSmall()}
 /* 性能：答题只改当前选项样式+反馈区，不整页重绘、不滚动 */
 $('quiz').addEventListener('click',e=>{
+ const judge=e.target.closest('[data-aijudge]');
+ if(judge){const q=queue[idx],target=judge.dataset.aijudge;
+  if(target==='doubao'){const t=askText(q,'doubao');
+   if(window.Android&&Android.askDoubao){Android.askDoubao(t);chenSay('去豆包判答案啦宝宝，看它第一行报哪个字母，回来点字母保存🥰')}
+   else chenSay('宝宝在手机App里点这个，就能跳豆包判答案🥰')}
+  else if(target==='deepseek'){const t=askText(q,'deepseek');
+   if(window.Android&&Android.askDeepSeek){Android.askDeepSeek(t);chenSay('去DeepSeek判答案啦宝宝，看它第一行报哪个字母，回来点字母保存🥰')}
+   else chenSay('宝宝在手机App里点这个，就能跳DeepSeek判答案🥰')}
+  else{const t=askText(q);
+   if(window.Android&&Android.askSystemAi){Android.askSystemAi(t);chenSay('去'+deviceAi().name+'判答案啦宝宝，看它第一行报哪个字母，回来点字母保存🥰')}
+   else chenSay('宝宝在手机App里点这个，就能跳自带AI判答案🥰')}
+  return}
+ const mk=e.target.closest('[data-mark]');
+ if(mk){const q=queue[idx],k=mk.dataset.mark,old=q.answer,prev=picked[q.id];
+  let nw=k;
+  if(questionType(q)==='multi'){const set=new Set(String(old||'').split('').filter(Boolean));
+   if(set.has(k))set.delete(k);else set.add(k);nw=[...set].sort().join('')}
+  if(nw!==old){q.answer=nw;q.type=detectQuestionType(q);
+   if(prev&&!(mode==='mem'||mode==='memDont')){if(old&&prev===old)score--;if(nw&&prev===nw){score++;wrongSet.delete(q.id)}else wrongSet.add(q.id)}
+   saveBank();saveSmall();stats();
+   chenSay('保存好啦宝宝，这题正确答案标为 '+(nw||'未标')+'，下次刷就正常计分🥰')}
+  if(mode==='mem'||mode==='memDont')showMem(true);else show();
+  return}
  const el=e.target.closest('.opt');if(!el||answered)return;
- answered=true;const q=queue[idx],k=el.dataset.k;picked[q.id]=k;doneTotal++;
- if(q.answer){
-  if(k===q.answer){score++;wrongSet.delete(q.id);chenSay(CHEN_OK[Math.random()*CHEN_OK.length|0]);
-}
-  else{wrongSet.add(q.id);chenSay(CHEN_BAD[Math.random()*CHEN_BAD.length|0]);
-}}
- document.querySelectorAll('#opts .opt').forEach(o=>{
-  if(o.dataset.k===q.answer)o.classList.add('right');
-  else if(o.dataset.k===k)o.classList.add('wrong')});
- $('fb').innerHTML=feedbackHtml(q,k);
- saveSmall()});
+ const q=queue[idx],k=el.dataset.k;
+ if(questionType(q)==='multi'){
+  if(multiSel.has(k)){multiSel.delete(k);el.classList.remove('sel')}
+  else{multiSel.add(k);el.classList.add('sel')}
+  const mc=$('multiConfirm');
+  if(mc){mc.disabled=!multiSel.size;mc.textContent=multiSel.size?'确认答案（已选 '+[...multiSel].sort().join('')+'）':'确认答案'}
+  return}
+ submitPick(k)});
 $('nextBtn').onclick=()=>{idx++;show()};
 $('prevBtn').onclick=()=>{if(idx>0){idx--;show()}};
 $('quitBtn').onclick=()=>{flushSmall();go('home')};
@@ -1285,7 +1675,7 @@ document.addEventListener('touchend',e=>{
  if(Math.abs(dx)<80||Math.abs(dx)<Math.abs(dy)*1.6)return;
  if(dx<0&&idx<queue.length){idx++;show()}else if(dx>0&&idx>0){idx--;show()}},{passive:true});
 function shareQuestions(scope){
- return (scope==='subject'?filteredBank():bank).map(q=>({stem:q.stem,options:q.options||{},answer:q.answer||'',explain:q.explain||'',subject:subjectOf(q)}))}
+ return (scope==='subject'?filteredBank():bank).map(q=>({stem:q.stem,options:q.options||{},answer:q.answer||'',explain:q.explain||'',subject:subjectOf(q),type:questionType(q)}))}
 function shareLabel(scope){return scope==='subject'&&selectedSubject!=='全部'?selectedSubject:'全部科目'}
 function shareBankFile(scope){
  const qs=shareQuestions(scope);

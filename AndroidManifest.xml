@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.stewie.quizbank" android:versionCode="35" android:versionName="4.4">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.stewie.quizbank" android:versionCode="46" android:versionName="5.5">
     <queries><package android:name="com.miui.voiceassist"/><package android:name="com.huawei.vassistant"/><package android:name="com.hihonor.vassistant"/><package android:name="com.coloros.assistantscreen"/><package android:name="com.coloros.breeno"/><package android:name="com.oppo.assistant"/><package android:name="com.vivo.assistant"/><package android:name="com.vivo.agent"/><package android:name="com.samsung.android.bixby.agent"/><package android:name="com.meizu.voiceassistant"/><package android:name="com.oneplus.assistant"/><package android:name="com.google.android.apps.bard"/><package android:name="com.google.android.googlequicksearchbox"/><package android:name="com.larus.nova"/><package android:name="com.deepseek.chat"/></queries>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
