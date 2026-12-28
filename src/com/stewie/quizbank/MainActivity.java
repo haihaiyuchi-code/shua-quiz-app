@@ -23,6 +23,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import android.widget.FrameLayout;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -51,14 +52,28 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(Color.WHITE);
         web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        setContentView(web);
+        // Keep the whole WebView (including the fixed bottom nav 首页/刷题/导入/我的)
+        // above the system gesture/navigation bar on edge-to-edge devices.
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.WHITE);
+        root.addView(web, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            v.setPadding(insets.getSystemWindowInsetLeft(), 0,
+                    insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            return insets;
+        });
+        setContentView(root);
+        root.requestApplyInsets();
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
+        // 关闭双指缩放
         s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
         s.setSupportZoom(false);
         s.setTextZoom(100);
         web.setWebViewClient(new WebViewClient() {

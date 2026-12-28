@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>刷</title>
 <style>
 :root{--bg:#fff;--ink:#111;--muted:#8a8a8a;--line:#e7e7e7;--gray:#f6f6f6;--fs:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"MiSans","Noto Sans SC","PingFang SC",sans-serif;font-size:var(--fs);line-height:1.55}
+html,body{min-height:100%;touch-action:pan-x pan-y}body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"MiSans","Noto Sans SC","PingFang SC",sans-serif;font-size:var(--fs);line-height:1.55}
 .wrap{max-width:560px;margin:0 auto;padding:0 20px calc(96px + env(safe-area-inset-bottom))}
 header{padding:calc(20px + env(safe-area-inset-top)) 0 14px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink)}
 h1{font-size:32px;margin:0;font-weight:800;letter-spacing:.04em;line-height:1}
@@ -61,9 +61,9 @@ details p{margin:6px 0 0;line-height:1.7}
 .askrow #askDoubaoBtn,.askrow #askDeepSeekBtn{flex:1;min-width:104px;max-width:180px;background:#fff;color:#111;border:1.5px solid #111}
 .askrow span{display:none}
 .explainbox{display:none;border:1px solid var(--line);border-radius:12px;padding:14px 15px;line-height:1.7;margin:12px 0 4px;white-space:pre-wrap;font-size:14.5px}
-.qbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:none;z-index:8}
+.qbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:none;z-index:998}
 .qbar .in{max-width:560px;margin:0 auto;padding:10px 20px;display:grid;grid-template-columns:.8fr 1fr 1.6fr;gap:10px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:9;padding-bottom:env(safe-area-inset-bottom)}
+nav{position:fixed!important;left:0;right:0;bottom:0;display:block!important;visibility:visible!important;opacity:1!important;background:#fff;border-top:1px solid var(--line);z-index:999;padding-bottom:env(safe-area-inset-bottom);transform:translateZ(0);-webkit-transform:translateZ(0);box-shadow:0 -2px 12px rgba(0,0,0,.06)}
 nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{background:#fff;color:#aaa;border-radius:0;min-height:58px;padding:8px 0 6px;font-size:12px;font-weight:600;position:relative}
 nav button .ic{display:block;font-size:19px;line-height:1.25;font-weight:400}
@@ -135,6 +135,9 @@ button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
 .qrow.ok .num{border-color:#22a35a;color:#0a7a3d;background:#e8f7ee}
 .qrow.bad .num{border-color:#e05252;color:#c62828;background:#fdecec}
 .qrow.done .num{border-color:var(--ink);color:var(--ink)}
+#renameBox{border:1.5px solid var(--ink);border-radius:14px;padding:16px 14px;margin:16px 0 4px}
+#renameBox h2{margin-top:0}
+.renamerow{margin:12px 0}.renamerow label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px;word-break:break-all}
 </style></head><body><div class="wrap">
 <header><h1>刷</h1><div class="tagline">刷题 · 问自带AI解析</div></header>
 
@@ -171,10 +174,16 @@ button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
  <p class="hint">支持 doc/docx、xls/xlsx、ppt/pptx、PDF、TXT、MD、CSV、RTF、HTML、ODT/ODS/ODP、EPUB、ZIP 等，可多选。所有科目的题都导进来，刷的时候在首页选科目。</p>
  <input type="text" id="subjectInput" placeholder="科目名（可不填：不填就按文件名分科）">
  <div class="chips" id="importChips" style="margin-top:10px"></div>
- <p class="hint">填了科目名：本次选的文件都归这一科。不填：每个文件按文件名自动分科，比如「流行病学.docx」就是流行病学科。</p>
+ <p class="hint">填了科目名：本次选的文件都归这一科。不填：每个文件按文件名自动分科。选完文件后还会弹出确认框，可以在导入前把科目名改好（文件名是乱码/编号时在这里改）。</p>
  <label class="filebtn" for="files">选择文件导入</label>
  <input type="file" id="files" multiple accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.txt,.md,.csv,.tsv,.rtf,.html,.htm,.xhtml,.xml,.odt,.ods,.odp,.epub,.zip,.json,.jsonl,.log,.text,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/pdf,text/plain,text/markdown,text/csv,text/html,application/rtf,text/rtf,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadsheet,application/vnd.oasis.opendocument.presentation,application/epub+zip,application/zip,application/json">
  <label class="chk"><input type="checkbox" id="append" checked>追加到现有题库（分科导入请保持勾选；不勾选则清空重导）</label>
+ <div id="renameBox" style="display:none">
+  <h2>导入前重命名科目</h2>
+  <p class="hint">题目已解析好，还没入库。把科目名改成你想要的，再点「确认导入」；改成已有科目名就是合并到那一科，留空则用原名。</p>
+  <div id="renameList"></div>
+  <div class="grid"><button id="confirmImportBtn">确认导入</button><button class="gray" id="cancelImportBtn">取消导入</button></div>
+ </div>
  <button id="openShareImportBtn" class="line" style="width:100%;margin-top:14px;min-height:54px">🔗 分享 / 链接导入窗口</button>
  <p class="hint" style="margin-top:8px">朋友发的分享链接，粘贴进去就能直接导入；也可以把你的题库做成链接或文件分享给朋友。</p>
  <textarea id="paste" placeholder="也可以把题目文字粘贴到这里"></textarea>
@@ -198,7 +207,7 @@ button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
  <h2>科目管理</h2>
  <div id="subjectManage"></div>
  <p class="hint">分享只导出题目、选项、答案、解析和科目，不带你的错题、背诵标记和进度。朋友装好「刷」后：点分享链接可直接打开导入，或在窗口里粘贴链接导入；题多时链接会很长、微信/QQ可能截断，那就用分享文件最稳。</p>
- <p class="hint" style="margin-top:22px">刷 v4.0 · 题库、错题和背诵标记只存在本机；不会的点「问自带AI解析」。</p>
+ <p class="hint" style="margin-top:22px">刷 v4.4 · 题库、错题和背诵标记只存在本机；不会的点「问自带AI解析」。</p>
 </section>
 </div>
 
@@ -249,6 +258,11 @@ button.dontbtn{background:#fff;color:#c62828;border:1.5px solid #e05252}
 </div></nav>
 
 <script>
+// 关闭双指缩放：拦截捏合手势与多指移动（单指滚动/点击不受影响）
+document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});
 'use strict';
 async function inflate(bytes,format){const ds=new DecompressionStream(format);
  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer())}
@@ -1008,6 +1022,33 @@ function setBank(qs,label,append,wrongOldIds,memOld){
  const withAns=qs.filter(q=>q.answer).length;
  addQuestions(qs,append,wrongOldIds,memOld);
  finalizeImport(label,qs.length,withAns,breakdown)}
+let pendingImport=null;
+function queueImport(groups,label,appendFirst,extraMsg){
+ const counts=new Map();let total=0;
+ groups.forEach(g=>g.qs.forEach(q=>{const k=String(q.subject||'未分类').trim()||'未分类';q.subject=k;counts.set(k,(counts.get(k)||0)+1);total++}));
+ pendingImport={groups,label,appendFirst,extraMsg:extraMsg||'',subjects:[...counts.keys()]};
+ $('renameList').innerHTML=pendingImport.subjects.map((n,i)=>
+  `<div class="renamerow"><label>原科目：${esc(n)} · ${counts.get(n)} 题</label><input type="text" data-rename-idx="${i}" value="${esc(n)}" placeholder="科目名"></div>`).join('');
+ $('renameBox').style.display='block';
+ go('import');
+ msg(`已解析 ${total} 题。先在上面把科目名改好，再点「确认导入」🥰`);
+ try{$('renameBox').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function hideRenameBox(){pendingImport=null;$('renameBox').style.display='none';$('renameList').innerHTML=''}
+$('confirmImportBtn').onclick=()=>{if(!pendingImport)return;
+ const {groups,label,appendFirst,extraMsg,subjects}=pendingImport;
+ const map=new Map();
+ document.querySelectorAll('[data-rename-idx]').forEach(inp=>{
+  const old=subjects[+inp.dataset.renameIdx];map.set(old,inp.value.trim()||old)});
+ groups.forEach(g=>g.qs.forEach(q=>{if(map.has(q.subject))q.subject=map.get(q.subject)}));
+ hideRenameBox();
+ const breakdown={};let total=0,withAns=0;
+ groups.forEach((g,i)=>{
+  g.qs.forEach(q=>{const k=String(q.subject||'未分类').trim()||'未分类';
+   breakdown[k]=(breakdown[k]||0)+1;if(q.answer)withAns++});
+  total+=addQuestions(g.qs,i===0?appendFirst:true,g.wrongOldIds,g.memOld)});
+ finalizeImport(label,total,withAns,breakdown);
+ if(extraMsg)msg($('msg').textContent+extraMsg)};
+$('cancelImportBtn').onclick=()=>{if(!pendingImport)return;hideRenameBox();msg('已取消导入，题库没变。重新选文件可以再导。')};
 $('files').addEventListener('change',async e=>{
  const files=[...e.target.files];if(!files.length)return;
  const typed=$('subjectInput').value.trim();
@@ -1024,12 +1065,7 @@ $('files').addEventListener('change',async e=>{
     if(!qs.length)throw new Error(f.name+' 里没解析出题目，请检查格式（编号+选项+答案）。');
     qs.forEach(q=>q.subject=fileSubject);
     groups.push({qs,wrongOldIds:null,memOld:null})}}
-  const breakdown={};let total=0,withAns=0;
-  groups.forEach((g,i)=>{
-   g.qs.forEach(q=>{const k=String(q.subject||'未分类').trim()||'未分类';
-    breakdown[k]=(breakdown[k]||0)+1;if(q.answer)withAns++});
-   total+=addQuestions(g.qs,i===0?$('append').checked:true,g.wrongOldIds,g.memOld)});
-  finalizeImport(files.map(f=>f.name).join('、'),total,withAns,breakdown);
+  queueImport(groups,files.map(f=>f.name).join('、'),$('append').checked);
  }catch(err){msg('❌ '+err.message)}
  e.target.value=''});
 window.importSharedFile=async(name,b64)=>{try{go('import');msg('收到「'+name+'」，解析中…');
@@ -1038,17 +1074,17 @@ window.importSharedFile=async(name,b64)=>{try{go('import');msg('收到「'+name+
  const subj=typed||name.replace(/\.[^.]+$/,'').trim()||'未分类';
  if(name.toLowerCase().endsWith('.json')){const data=JSON.parse(await f.text()),qs=Array.isArray(data)?data:(data.questions||data.bank||[]);
   if(!qs.length)throw new Error(name+' 里没有题目');qs.forEach(q=>{cleanQuestion(q);if(!q.subject)q.subject=subj});
-  setBank(qs,name,true,Array.isArray(data.wrong)?data.wrong:null,(data.mem&&typeof data.mem==='object')?data.mem:null);return}
+  queueImport([{qs,wrongOldIds:Array.isArray(data.wrong)?data.wrong:null,memOld:(data.mem&&typeof data.mem==='object')?data.mem:null}],name,true);return}
  const qs=parseQuestions(await extractFileText(f));
  if(!qs.length)throw new Error(name+' 里没解析出题目，请检查格式（编号+选项+答案）。');
- qs.forEach(q=>q.subject=subj);setBank(qs,name,true);
+ qs.forEach(q=>q.subject=subj);queueImport([{qs,wrongOldIds:null,memOld:null}],name,true);
  }catch(err){msg('❌ '+err.message)}};
 $('pasteBtn').onclick=()=>{const t=$('paste').value.trim();
  if(!t)return msg('先粘贴题目文字');
  const qs=parseQuestions(t);
  if(!qs.length)return msg('❌ 没解析出题目，请检查格式（编号+选项+答案）。');
  const subj=$('subjectInput').value.trim()||'未分类';qs.forEach(q=>q.subject=subj);
- setBank(qs,'粘贴文字',$('append').checked)};
+ queueImport([{qs,wrongOldIds:null,memOld:null}],'粘贴文字',$('append').checked)};
 $('sampleBtn').onclick=()=>{const qs=parseQuestions(SAMPLE);qs.forEach(q=>q.subject='流行病学（示例）');setBank(qs,'示例题（原创示例，非任何出版社原题）',$('append').checked&&bank.length>0)};
 $('subjectChips').addEventListener('click',e=>{const b=e.target.closest('[data-subj]');if(b)selectSubject(b.dataset.subj)});
 $('importChips').addEventListener('click',e=>{const b=e.target.closest('[data-fill]');
@@ -1330,8 +1366,8 @@ function importQuestionsDedup(qs,label){
   const key=String(q.subject).trim()+'\n'+String(q.stem||'').trim();
   if(seen.has(key)){skipped++;continue}seen.add(key);fresh.push(q)}
  if(!fresh.length){msg('✅ '+label+'：这些题题库里已经有了，跳过 '+skipped+' 题，没有重复导入。');return 0}
- setBank(fresh,label,true);
- if(skipped)msg($('msg').textContent+'（另有 '+skipped+' 题已存在，自动跳过）');
+ queueImport([{qs:fresh,wrongOldIds:null,memOld:null}],label,true,
+  skipped?'（另有 '+skipped+' 题已存在，自动跳过）':'');
  return fresh.length}
 async function decodeSharePayload(code){
  if(!code)throw new Error('链接里没有题库数据');
