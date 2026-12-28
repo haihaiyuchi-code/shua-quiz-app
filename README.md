@@ -2,6 +2,13 @@
 
 离线安卓刷题 App：自己导入题库文件，分科刷题、背诵、错题本、模拟考试。
 
+
+## 演示
+
+| 首页 / 分科 / 进度 | 刷题 / 问AI解析 | 导入 / 重命名 / 分享 |
+|---|---|---|
+| ![首页演示](docs/images/demo-home.svg) | ![刷题演示](docs/images/demo-quiz.svg) | ![导入演示](docs/images/demo-import.svg) |
+
 ## 功能
 - 导入 doc/docx/xls/xlsx/ppt/pptx/pdf/txt/md/csv/rtf/html/json/odt/ods/odp/epub/zip 等文本格式，自动识别题干并过滤难度/知识点等元数据
 - 分科、顺序/随机/错题/模拟考试、背诵模式（直接显示答案）
